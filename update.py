@@ -41,8 +41,11 @@ CAIC_API = "https://api.avalanche.state.co.us/api/v2"
 CAIC_SITE = "https://avalanche.state.co.us"
 WIND_STNS = {"put": "CAPTY", "egl": "CAEGE", "kdl": "CAKDL"}   # Putney, Eagle, Kendall Mountain
 SA_STN = "CASWP"     # Swamp Angel Study Plot (CSAS): snow depth, SWE, precipitation gauge, longwave, dew point
-SFC_STNS = ["CASWP", "USSBK", "CASBK"]  # surface temperature (longwave) and dew point, in order of preference
-DATA_VERSION = 2     # 2: second snow site switched from Senator Beck to Swamp Angel
+SFC_STNS = ["USSBK", "CASBK"]  # snow surface temperature from outgoing longwave, in order of preference (Senator Beck plot)
+# Swamp Angel's longwave pair is not used: in its feed the outgoing reading is often below the incoming one at night, which
+# a snow surface under trees can't do, so the surface temperatures it gives come out far too cold.
+DEW_STNS = ["CASWP", "USSBK", "CASBK"]  # dew point, in order of preference
+DATA_VERSION = 3     # 2: second snow site switched from Senator Beck to Swamp Angel; 3: surface temperature back to Senator Beck
 RED_MTN_PASS = (-107.7128, 37.8986)  # lon, lat: picks the CAIC forecast zone
 BOX = dict(lat0=37.80, lat1=37.98, lon0=-107.80, lon1=-107.60)  # reported avalanches: Red Mountain Pass, Ironton to Silverton
 SIGMA = 5.670374e-8
@@ -181,7 +184,7 @@ def lw_to_sfc(lw):
 def swamp_angel_day(day):
     """Swamp Angel snow depth and SWE at the end of the local day (last hourly reading after 20:00), daily precipitation
     (sum of hourly gauge readings, 18+ hours), surface temperature low from longwave (18+ hours) and dew point low
-    (8+ hours), taking each hour from the first station in SFC_STNS that has it."""
+    (8+ hours), taking each hour from the first station in SFC_STNS / DEW_STNS that has it."""
     ms = hourly(SA_STN, day) or []
     o = {}
     for m in reversed([m for m in ms if m["_hour"] >= 20]):
@@ -206,6 +209,8 @@ def swamp_angel_day(day):
             s = lw_to_sfc(_val(m, "longwave_out"))
             if s is not None and m["_hour"] not in sfc:
                 sfc[m["_hour"]] = s
+    for stn in DEW_STNS:
+        for m in hourly(stn, day) or []:
             v = _val(m, "dew_point")
             if v is not None and -60 < v < 30 and m["_hour"] not in dew:
                 dew[m["_hour"]] = v
@@ -431,7 +436,8 @@ def main():
     data.setdefault("rows", [])
     rows = data["rows"]
     if data.get("v") != DATA_VERSION:
-        # the second snow site moved from Senator Beck to Swamp Angel: drop the old columns and refill surface values
+        # the second snow site moved from Senator Beck to Swamp Angel (v2), and the surface temperature went back to the
+        # Senator Beck radiometers (v3): drop the old columns and refill the surface values
         for r in rows:
             for c in ("sb_depth_cm", "sb_swe_mm", "sfc_min_c", "td_min_c"):
                 r.pop(c, None)
