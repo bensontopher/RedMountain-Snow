@@ -8,7 +8,8 @@ Adds the latest complete days (America/Denver) to data.json:
     temperature worked out from its outgoing longwave radiation, and dew point. When Swamp Angel is out, surface temperature
     and dew point come from the Senator Beck Study Plot (USSBK, then CASBK).
   - Wind from three CAIC ridge-top stations: Putney (CAPTY, 3,757 m), Eagle (CAEGE, 3,917 m) and Kendall Mountain above
-    Silverton (CAKDL, 3,982 m): daily average wind, peak gust and speed-weighted direction from hourly readings.
+    Silverton (CAKDL, 3,982 m), plus the Senator Beck Study Plot (CSAS station CASBK, 3,714 m): daily average wind, peak
+    gust and speed-weighted direction from hourly readings.
   - Reported avalanches in a box around Red Mountain Pass, from the CAIC avalanche observations API. Past seasons go to
     avalanches_history.json (written once, and refreshed each August).
   - Daily avalanche danger above, near and below treeline from the CAIC forecast for the zone that holds Red Mountain
@@ -39,7 +40,7 @@ AWDB = ("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriple
         "&beginDate={b}&endDate={e}&periodRef=END")
 CAIC_API = "https://api.avalanche.state.co.us/api/v2"
 CAIC_SITE = "https://avalanche.state.co.us"
-WIND_STNS = {"put": "CAPTY", "egl": "CAEGE", "kdl": "CAKDL"}   # Putney, Eagle, Kendall Mountain
+WIND_STNS = {"put": "CAPTY", "egl": "CAEGE", "kdl": "CAKDL", "sbk": "CASBK"}   # Putney, Eagle, Kendall Mountain, Senator Beck
 SA_STN = "CASWP"     # Swamp Angel Study Plot (CSAS): snow depth, SWE, precipitation gauge, longwave, dew point
 SFC_STNS = ["USSBK", "CASBK"]  # snow surface temperature from outgoing longwave, in order of preference (Senator Beck plot)
 # Swamp Angel's longwave pair is not used: in its feed the outgoing reading is often below the incoming one at night, which
@@ -509,7 +510,7 @@ def main():
         print(f"{k}: Red Mountain Pass depth {r['rm_depth_cm']} cm, SWE {r['rm_swe_mm']} mm, precip {r['rm_prcp_mm']} mm, "
               f"{r['rm_tavg_c']} °C | Swamp Angel depth {r.get('sa_depth_cm')} cm, SWE {r.get('sa_swe_mm')} mm, precip {r.get('sa_prcp_mm')} mm, "
               f"surface min {r.get('sfc_min_c')} °C | wind Putney {r.get('put_wind_kmh')}, Eagle {r.get('egl_wind_kmh')}, "
-              f"Kendall {r.get('kdl_wind_kmh')} km/h")
+              f"Kendall {r.get('kdl_wind_kmh')}, Senator Beck {r.get('sbk_wind_kmh')} km/h")
     if len(changed) > 7:
         print(f"... and {len(changed) - 7} earlier days")
 

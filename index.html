@@ -141,6 +141,7 @@ h2{font-size:22px;margin-bottom:6px}
       <button type="button" data-s="put" aria-pressed="true">Putney (<span class="u" data-m="3,757 m" data-us="12,325 ft">3,757 m</span>)</button>
       <button type="button" data-s="egl" aria-pressed="false">Eagle (<span class="u" data-m="3,917 m" data-us="12,852 ft">3,917 m</span>)</button>
       <button type="button" data-s="kdl" aria-pressed="false">Kendall Mountain (<span class="u" data-m="3,982 m" data-us="13,065 ft">3,982 m</span>)</button>
+      <button type="button" data-s="sbk" aria-pressed="false">Senator Beck (<span class="u" data-m="3,714 m" data-us="12,186 ft">3,714 m</span>)</button>
     </div>
     <div class="leg">
       <span><i class="ln" style="border-top-style:dashed;border-color:var(--gold)"></i><span>Daily average (<span class="u" data-k="wind">km/h</span>)</span></span>
@@ -149,7 +150,7 @@ h2{font-size:22px;margin-bottom:6px}
       <span>↑ Direction the wind blew toward</span>
     </div>
     <div class="fig" id="f-wind" style="min-height:220px"></div>
-    <p class="note">Pick a station above. Putney is on the ridge east of Red Mountain Pass, Eagle is west of the pass, and Kendall Mountain is above Silverton. Arrows are a speed-weighted average of the hourly wind directions. Days with fewer than 12 hourly readings are left blank; Eagle and Kendall Mountain have gaps when the stations are down (both stopped reporting around December 10–11, 2026).</p>
+    <p class="note">Pick a station above. Putney is on the ridge east of Red Mountain Pass, Eagle is west of the pass, and Kendall Mountain is above Silverton. Senator Beck is the study plot in the open alpine basin about 1.5 km northwest of the pass: high, but in the basin rather than on a ridge, so it usually reads lighter wind than the ridge-top stations. Arrows are a speed-weighted average of the hourly wind directions. Days with fewer than 12 hourly readings are left blank; Eagle and Kendall Mountain have gaps when the stations are down (both stopped reporting around December 10–11, 2026).</p>
   </section>
 
   <section class="card" id="temp">
@@ -205,7 +206,7 @@ h2{font-size:22px;margin-bottom:6px}
   <footer class="credits">
     <p><b>Data credits.</b> Red Mountain Pass: <a href="https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=713">USDA NRCS SNOTEL site Red Mountain Pass (713)</a>, 11,060 ft. Snow depth, snow water equivalent, daily precipitation, temperature and density are NRCS daily values, converted to metric. Precipitation and temperature days run midnight to midnight Pacific Standard Time, as NRCS reports them. The faceting colours, storm totals, temperature chart and summary numbers use Red Mountain Pass.</p>
     <p>Swamp Angel Study Plot: Center for Snow and Avalanche Studies station CASWP (11,050 ft, about 1.5 km northwest of Red Mountain Pass, in a sheltered opening in the trees), from the <a href="https://avalanche.state.co.us/weather/weather-stations/CASWP">Colorado Avalanche Information Center weather station network</a>. Snow depth and snow water equivalent are the last hourly readings of each Mountain Time day; daily precipitation is the sum of the hourly gauge readings (days with fewer than 18 hourly readings are left blank); new snow, precipitation and snow water gained follow the same rules as Red Mountain Pass. Dew point comes from Swamp Angel (or the Senator Beck Study Plot when it's out). Snow surface temperature comes from the outgoing longwave radiation at the Senator Beck Study Plot higher up the basin (USSBK, or CASBK), emissivity 0.99, because Swamp Angel's longwave readings don't hold together (at night its outgoing reading is often below the incoming one). Neither Senator Beck station has readings in CAIC's feed for much of November and early December 2026. Daily lows over Mountain Time days.</p>
-    <p>Wind: CAIC ridge-top stations Putney (CAPTY), Eagle (CAEGE) and Kendall Mountain (CAKDL), from the <a href="https://avalanche.state.co.us/weather/weather-stations">CAIC weather station network</a>. Daily values are computed from hourly readings over Mountain Time days.</p>
+    <p>Wind: CAIC ridge-top stations Putney (CAPTY), Eagle (CAEGE) and Kendall Mountain (CAKDL), and the Center for Snow and Avalanche Studies station at the Senator Beck Study Plot (CASBK), from the <a href="https://avalanche.state.co.us/weather/weather-stations">CAIC weather station network</a>. Daily values are computed from hourly readings over Mountain Time days.</p>
     <p>Avalanches and danger: <a href="https://avalanche.state.co.us/">Colorado Avalanche Information Center</a> avalanche observations and backcountry forecasts. Reports come from forecasters, ski patrols, highway crews and the public; follow the links for full details, photos and comments.</p>
 
     <p>Map: <a href="https://leafletjs.com/">Leaflet</a>; base maps from the <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS National Map</a> (topo and imagery).</p>
@@ -222,7 +223,7 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 const fx=(v,d,u)=>v==null?'–':(d?v.toFixed(d):String(Math.round(v)))+' '+u;
 const GB_ELEV=3371;
 var rows=[];let raw=[],U='metric',WS='put';
-const WNAME={put:'Putney',egl:'Eagle',kdl:'Kendall Mountain'};
+const WNAME={put:'Putney',egl:'Eagle',kdl:'Kendall Mountain',sbk:'Senator Beck'};
 try{const q=new URLSearchParams(location.search).get('units');const sv=localStorage.getItem('redmtn-units');U=(q==='us'||q==='metric')?q:(sv==='us'?'us':'metric');}catch(e){}
 const UN={metric:{snow:'cm',water:'mm',temp:'°C',wind:'km/h',elev:'m',wd:1},us:{snow:'in',water:'in',temp:'°F',wind:'mph',elev:'ft',wd:2}};
 const u=k=>UN[U][k];
@@ -555,7 +556,7 @@ function drawMap(){
 }
 function applyUnits(redraw){
   rows=raw.map(r=>({...r,dep:cv.snow(r.dep),ch:cv.snow(r.ch),ns:cv.snow(r.ns),swe:cv.water(r.swe),pr:cv.water(r.pr),prRaw:cv.water(r.prRaw),sc:cv.water(r.sc),sg:cv.water(r.sg),
-    tavg:cv.temp(r.tavg),tmin:cv.temp(r.tmin),tmax:cv.temp(r.tmax),w:cv.wind(r.w),g:cv.wind(r.g),fl:cv.elev(r.fl),w_put:cv.wind(r.w_put),g_put:cv.wind(r.g_put),w_egl:cv.wind(r.w_egl),g_egl:cv.wind(r.g_egl),w_kdl:cv.wind(r.w_kdl),g_kdl:cv.wind(r.g_kdl),
+    tavg:cv.temp(r.tavg),tmin:cv.temp(r.tmin),tmax:cv.temp(r.tmax),w:cv.wind(r.w),g:cv.wind(r.g),fl:cv.elev(r.fl),w_put:cv.wind(r.w_put),g_put:cv.wind(r.g_put),w_egl:cv.wind(r.w_egl),g_egl:cv.wind(r.g_egl),w_kdl:cv.wind(r.w_kdl),g_kdl:cv.wind(r.g_kdl),w_sbk:cv.wind(r.w_sbk),g_sbk:cv.wind(r.g_sbk),
     gdep:cv.snow(r.gdep),gch:cv.snow(r.gch),gns:cv.snow(r.gns),gswe:cv.water(r.gswe),gpr:cv.water(r.gpr),gprRaw:cv.water(r.gprRaw),gsc:cv.water(r.gsc),gsg:cv.water(r.gsg)}));
   const last=k=>[...rows].reverse().find(r=>r[k]!=null);
   const lD=last('dep'),lW=last('w');
@@ -572,7 +573,7 @@ const drawAll=()=>{if(rows.length){drawSnow();drawDanger();drawTemp();drawWind()
 const kpi=(id,val,unit,tail)=>document.getElementById(id).replaceChildren(val==null?'–':val+' ',Object.assign(document.createElement('small'),{textContent:val==null?'':unit+(tail?' · '+tail:'')}));
 const histP=fetch('avalanches_history.json').then(r=>r.ok?r.json():null).then(h=>{hist=(h&&h.avalanches)||[];}).catch(()=>{hist=[];});
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(async d=>{await histP;
-  rows=d.rows.map(r=>({date:r.date,dep:r.rm_depth_cm,swe:r.rm_swe_mm,pr:r.rm_prcp_mm,tavg:r.rm_tavg_c,tmax:r.rm_tmax_c,tmin:r.rm_tmin_c,den:r.rm_density_pct,w:r.put_wind_kmh,g:r.put_gust_kmh,dir:r.put_wdir_deg,hrs:r.put_hours,w_put:r.put_wind_kmh,g_put:r.put_gust_kmh,dir_put:r.put_wdir_deg,hrs_put:r.put_hours,w_egl:r.egl_wind_kmh,g_egl:r.egl_gust_kmh,dir_egl:r.egl_wdir_deg,hrs_egl:r.egl_hours,w_kdl:r.kdl_wind_kmh,g_kdl:r.kdl_gust_kmh,dir_kdl:r.kdl_wdir_deg,hrs_kdl:r.kdl_hours,tsfc:r.sfc_min_c,tdmin:r.td_min_c,gdep:r.sa_depth_cm,gswe:r.sa_swe_mm,gpr:r.sa_prcp_mm})).sort((a,b)=>a.date<b.date?-1:1);
+  rows=d.rows.map(r=>({date:r.date,dep:r.rm_depth_cm,swe:r.rm_swe_mm,pr:r.rm_prcp_mm,tavg:r.rm_tavg_c,tmax:r.rm_tmax_c,tmin:r.rm_tmin_c,den:r.rm_density_pct,w:r.put_wind_kmh,g:r.put_gust_kmh,dir:r.put_wdir_deg,hrs:r.put_hours,w_put:r.put_wind_kmh,g_put:r.put_gust_kmh,dir_put:r.put_wdir_deg,hrs_put:r.put_hours,w_egl:r.egl_wind_kmh,g_egl:r.egl_gust_kmh,dir_egl:r.egl_wdir_deg,hrs_egl:r.egl_hours,w_kdl:r.kdl_wind_kmh,g_kdl:r.kdl_gust_kmh,dir_kdl:r.kdl_wdir_deg,hrs_kdl:r.kdl_hours,w_sbk:r.sbk_wind_kmh,g_sbk:r.sbk_gust_kmh,dir_sbk:r.sbk_wdir_deg,hrs_sbk:r.sbk_hours,tsfc:r.sfc_min_c,tdmin:r.td_min_c,gdep:r.sa_depth_cm,gswe:r.sa_swe_mm,gpr:r.sa_prcp_mm})).sort((a,b)=>a.date<b.date?-1:1);
   danger=Object.fromEntries((d.danger||[]).map(x=>[x.date,x]));
   avs=(d.avalanches||[]).slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
   rows.forEach((r,i)=>{const p=i>0?rows[i-1].dep:null,ps=i>0?rows[i-1].swe:null;r.ch=(r.dep!=null&&p!=null)?r.dep-p:null;r.ns=r.ch==null?null:Math.max(0,r.ch);r.sc=(r.swe!=null&&ps!=null)?Math.round((r.swe-ps)*10)/10:null;r.prRaw=r.pr;r.sgRaw=r.sc==null?null:Math.max(0,r.sc);r.real=r.ns>0||(r.prRaw!=null&&r.prRaw>=5);r.prNoise=r.pr!=null&&r.pr>0&&!r.real;if(r.prNoise)r.pr=0;r.sgNoise=r.sgRaw>0&&!r.real;r.sg=r.sgRaw==null?null:(r.sgNoise?0:r.sgRaw);r.fl=r.tavg==null?null:GB_ELEV+r.tavg*200;r.tg=(r.tavg==null||r.dep==null||r.dep<=0)?null:Math.max(0,-r.tavg)/r.dep*10;r.fi=facIndex(r);
