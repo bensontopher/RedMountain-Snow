@@ -3,9 +3,10 @@
 Adds the latest complete days (America/Denver) to data.json:
   - Red Mountain Pass SNOTEL (NRCS 713:CO:SNTL, 11,060 ft / 3,371 m): snow depth, snow water equivalent, daily
     precipitation, temperature and snow density, from the NRCS AWDB REST API (no key needed), converted to metric.
-  - Senator Beck Study Plot (USGS station USSBK, 3,722 m / 12,210 ft, via the CAIC weather station API): daily snow depth
-    and snow water equivalent from hourly readings, and the snow surface temperature worked out from its outgoing
-    longwave radiation. Dew point comes from USSBK or the CSAS station at the same plot (CASBK).
+  - Swamp Angel Study Plot (CSAS station CASWP, 3,368 m / 11,050 ft, via the CAIC weather station API): daily snow depth,
+    snow water equivalent and precipitation (sum of hourly gauge readings) from hourly readings, the snow surface
+    temperature worked out from its outgoing longwave radiation, and dew point. When Swamp Angel is out, surface temperature
+    and dew point come from the Senator Beck Study Plot (USSBK, then CASBK).
   - Wind from three CAIC ridge-top stations: Putney (CAPTY, 3,757 m), Eagle (CAEGE, 3,917 m) and Kendall Mountain above
     Silverton (CAKDL, 3,982 m): daily average wind, peak gust and speed-weighted direction from hourly readings.
   - Reported avalanches in a box around Red Mountain Pass, from the CAIC avalanche observations API. Past seasons go to
@@ -39,8 +40,9 @@ AWDB = ("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriple
 CAIC_API = "https://api.avalanche.state.co.us/api/v2"
 CAIC_SITE = "https://avalanche.state.co.us"
 WIND_STNS = {"put": "CAPTY", "egl": "CAEGE", "kdl": "CAKDL"}   # Putney, Eagle, Kendall Mountain
-SB_STN = "USSBK"     # Senator Beck Study Plot (USGS): snow depth, SWE, longwave
-SB_DEW = ["USSBK", "CASBK"]  # dew point / air temperature, in order of preference (same plot)
+SA_STN = "CASWP"     # Swamp Angel Study Plot (CSAS): snow depth, SWE, precipitation gauge, longwave, dew point
+SFC_STNS = ["CASWP", "USSBK", "CASBK"]  # surface temperature (longwave) and dew point, in order of preference
+DATA_VERSION = 2     # 2: second snow site switched from Senator Beck to Swamp Angel
 RED_MTN_PASS = (-107.7128, 37.8986)  # lon, lat: picks the CAIC forecast zone
 BOX = dict(lat0=37.80, lat1=37.98, lon0=-107.80, lon1=-107.60)  # reported avalanches: Red Mountain Pass, Ironton to Silverton
 SIGMA = 5.670374e-8
@@ -176,28 +178,39 @@ def lw_to_sfc(lw):
     return (lw / (EMISSIVITY * SIGMA)) ** 0.25 - 273.15
 
 
-def senator_beck_day(day):
-    """Snow depth and SWE at the end of the local day (last hourly reading after 20:00), surface temperature low from
-    longwave (18+ hours) and dew point low (8+ hours)."""
-    ms = hourly(SB_STN, day) or []
+def swamp_angel_day(day):
+    """Swamp Angel snow depth and SWE at the end of the local day (last hourly reading after 20:00), daily precipitation
+    (sum of hourly gauge readings, 18+ hours), surface temperature low from longwave (18+ hours) and dew point low
+    (8+ hours), taking each hour from the first station in SFC_STNS that has it."""
+    ms = hourly(SA_STN, day) or []
     o = {}
-    late = [m for m in ms if m["_hour"] >= 20]
-    for m in reversed(late):
+    for m in reversed([m for m in ms if m["_hour"] >= 20]):
         hs, sw = _val(m, "snow_height"), _val(m, "swe")
-        if hs is not None and 0 <= hs < 1000 and "sb_depth_cm" not in o:
-            o["sb_depth_cm"] = r1(hs)
-        if sw is not None and 0 <= sw < 5000 and "sb_swe_mm" not in o:
-            o["sb_swe_mm"] = r1(sw)
-    sfc = [lw_to_sfc(_val(m, "longwave_out")) for m in ms]
-    sfc = [s for s in sfc if s is not None]
-    if len(sfc) >= 18:
-        o["sfc_min_c"] = r1(min(sfc))
-    dew = {}
-    for stn in SB_DEW:
+        if hs is not None and 0 <= hs < 1000 and "sa_depth_cm" not in o:
+            o["sa_depth_cm"] = r1(hs)
+        if sw is not None and 0 <= sw < 5000 and "sa_swe_mm" not in o:
+            o["sa_swe_mm"] = r1(sw)
+    p = {}
+    for m in ms:
+        u = (m.get("precip_1h") or {}).get("units")
+        if u not in (None, "mm"):
+            raise RuntimeError(f"CAIC precipitation unit changed: {u}")
+        v = _val(m, "precip_1h")
+        if v is not None and 0 <= v < 100:
+            p[m["_hour"]] = v
+    if len(p) >= 18:
+        o["sa_prcp_mm"] = r1(sum(p.values()))
+    sfc, dew = {}, {}
+    for stn in SFC_STNS:
         for m in hourly(stn, day) or []:
+            s = lw_to_sfc(_val(m, "longwave_out"))
+            if s is not None and m["_hour"] not in sfc:
+                sfc[m["_hour"]] = s
             v = _val(m, "dew_point")
             if v is not None and -60 < v < 30 and m["_hour"] not in dew:
                 dew[m["_hour"]] = v
+    if len(sfc) >= 18:
+        o["sfc_min_c"] = r1(min(sfc.values()))
     if len(dew) >= 8:
         o["td_min_c"] = r1(min(dew.values()))
     return o or None
@@ -394,15 +407,15 @@ def update_danger(data, today):
 
 # ---------- main ----------
 COLS = ["date", "rm_depth_cm", "rm_swe_mm", "rm_prcp_mm", "rm_tavg_c", "rm_tmax_c", "rm_tmin_c", "rm_density_pct",
-        "sb_depth_cm", "sb_swe_mm", "sfc_min_c", "td_min_c"] + [f"{p}_{k}" for p in WIND_STNS for k in ("wind_kmh", "gust_kmh", "wdir_deg", "hours")]
-SB_COLS = ["sb_depth_cm", "sb_swe_mm", "sfc_min_c", "td_min_c"]
+        "sa_depth_cm", "sa_swe_mm", "sa_prcp_mm", "sfc_min_c", "td_min_c"] + [f"{p}_{k}" for p in WIND_STNS for k in ("wind_kmh", "gust_kmh", "wdir_deg", "hours")]
+SA_COLS = ["sa_depth_cm", "sa_swe_mm", "sa_prcp_mm", "sfc_min_c", "td_min_c"]
 
 
 def station_fill(row, d):
-    """Fill missing station values (Senator Beck and the wind stations) for one row. True if anything changed."""
+    """Fill missing station values (Swamp Angel and the wind stations) for one row. True if anything changed."""
     before = dict(row)
-    if any(row.get(c) is None for c in SB_COLS):
-        s = senator_beck_day(d)
+    if any(row.get(c) is None for c in SA_COLS):
+        s = swamp_angel_day(d)
         if s:
             row.update({k: v for k, v in s.items() if row.get(k) is None})
     for p, stn in WIND_STNS.items():
@@ -417,6 +430,15 @@ def main():
     data = json.load(open(DATA, encoding="utf-8")) if os.path.exists(DATA) else {}
     data.setdefault("rows", [])
     rows = data["rows"]
+    if data.get("v") != DATA_VERSION:
+        # the second snow site moved from Senator Beck to Swamp Angel: drop the old columns and refill surface values
+        for r in rows:
+            for c in ("sb_depth_cm", "sb_swe_mm", "sfc_min_c", "td_min_c"):
+                r.pop(c, None)
+            for c in SA_COLS:
+                r.setdefault(c, None)
+        data["v"] = DATA_VERSION
+        print("Data file moved to version", DATA_VERSION)
     by_date = {r["date"]: r for r in rows}
     today = dt.datetime.now(DEN).date()
     yesterday = today - dt.timedelta(days=1)
@@ -450,10 +472,11 @@ def main():
     rows.sort(key=lambda r: r["date"])
     # station values (CAIC keeps the hourly record), new days and any gaps up to FILL_DAYS back
     gaps = [r for r in rows if (today - dt.date.fromisoformat(r["date"])).days <= FILL_DAYS
-            and any(r.get(c) is None for c in SB_COLS + [p + "_wind_kmh" for p in WIND_STNS])]
+            and any(r.get(c) is None for c in SA_COLS + [p + "_wind_kmh" for p in WIND_STNS])]
     if gaps:
         # load each station only over the days it is missing (Eagle and Kendall can be down for weeks)
-        need = {SB_STN: SB_COLS, "CASBK": ["td_min_c"], **{stn: [p + "_wind_kmh"] for p, stn in WIND_STNS.items()}}
+        need = {SA_STN: SA_COLS, "USSBK": ["sfc_min_c", "td_min_c"], "CASBK": ["sfc_min_c", "td_min_c"],
+                **{stn: [p + "_wind_kmh"] for p, stn in WIND_STNS.items()}}
         for stn, cols in need.items():
             miss = [r["date"] for r in gaps if any(r.get(c) is None for c in cols)]
             if miss:
@@ -478,7 +501,7 @@ def main():
     for k in changed[-7:]:
         r = by_date[k]
         print(f"{k}: Red Mountain Pass depth {r['rm_depth_cm']} cm, SWE {r['rm_swe_mm']} mm, precip {r['rm_prcp_mm']} mm, "
-              f"{r['rm_tavg_c']} °C | Senator Beck depth {r.get('sb_depth_cm')} cm, SWE {r.get('sb_swe_mm')} mm, "
+              f"{r['rm_tavg_c']} °C | Swamp Angel depth {r.get('sa_depth_cm')} cm, SWE {r.get('sa_swe_mm')} mm, precip {r.get('sa_prcp_mm')} mm, "
               f"surface min {r.get('sfc_min_c')} °C | wind Putney {r.get('put_wind_kmh')}, Eagle {r.get('egl_wind_kmh')}, "
               f"Kendall {r.get('kdl_wind_kmh')} km/h")
     if len(changed) > 7:

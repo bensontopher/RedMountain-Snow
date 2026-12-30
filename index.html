@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Red Mountain Pass snow and avalanche tracker 2026–27</title>
-<meta name="description" content="Daily snow, temperature and wind around Red Mountain Pass, Colorado, for the 2026–27 season: Red Mountain Pass SNOTEL and Senator Beck snow depth, snow water equivalent, precipitation and temperature, ridgetop wind from Putney, Eagle and Kendall Mountain, CAIC avalanche danger and reported avalanches. Metric or English units.">
+<meta name="description" content="Daily snow, temperature and wind around Red Mountain Pass, Colorado, for the 2026–27 season: Red Mountain Pass SNOTEL and Swamp Angel snow depth, snow water equivalent, precipitation and temperature, ridgetop wind from Putney, Eagle and Kendall Mountain, CAIC avalanche danger and reported avalanches. Metric or English units.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500&display=swap');
 :root{color-scheme:light dark;--bg:#f8f7f4;--panel:#ffffff;--ink:#1d1a17;--mute:#635c55;--line:#e4dfd8;--grid:#efebe5;--blue:#1f6fd1;--teal:#0f9a8a;--orange:#d0602a;--violet:#6a4ce2;--gold:#c98a00;--red:#c4362c;--slate:#6b7c8c;--sand:#b5652e;--green:#3c9a3f;--sky:#dce8f3;--ridge:#5f7a93;--dloose:#8fcf87;--slab:#9b8576;--fac1:#d9a400}
@@ -97,7 +97,7 @@ h2{font-size:22px;margin-bottom:6px}
 <main class="wrap">
   <div class="top">
     <h1>Red Mountain Pass snow tracker, 2026–27</h1>
-    <p class="sub">Daily snow, temperature and wind around Red Mountain Pass, Colorado, from the Red Mountain Pass SNOTEL site (3,371 m / 11,060 ft), the Senator Beck Study Plot (3,722 m / 12,210 ft) and the Putney ridge-top wind station (3,757 m / 12,325 ft), with CAIC danger ratings and reported avalanches. Updated every morning. <span id="asof"></span></p>
+    <p class="sub">Daily snow, temperature and wind around Red Mountain Pass, Colorado, from the Red Mountain Pass SNOTEL site (3,371 m / 11,060 ft), the Swamp Angel Study Plot (3,368 m / 11,050 ft) and the Putney ridge-top wind station (3,757 m / 12,325 ft), with CAIC danger ratings and reported avalanches. Updated every morning. <span id="asof"></span></p>
     <p class="elev"><b>Not an avalanche forecast.</b> These are readings from a few points in the area. For avalanche conditions, read the <a href="https://avalanche.state.co.us/">Colorado Avalanche Information Center forecast</a>.</p>
   </div>
   <div class="unitbar"><span>Units</span><div class="seg" id="units" role="group" aria-label="Units"><button type="button" data-units="metric" aria-pressed="true">Metric</button><button type="button" data-units="us" aria-pressed="false">English</button></div></div>
@@ -108,7 +108,7 @@ h2{font-size:22px;margin-bottom:6px}
   </div>
 
   <section class="card" id="snow">
-    <h2>Red Mountain Pass (<span class="u" data-m="3,371 m" data-us="11,060 ft">3,371 m</span>) and Senator Beck (<span class="u" data-m="3,722 m" data-us="12,210 ft">3,722 m</span>): snow and precipitation</h2>
+    <h2>Red Mountain Pass (<span class="u" data-m="3,371 m" data-us="11,060 ft">3,371 m</span>) and Swamp Angel (<span class="u" data-m="3,368 m" data-us="11,050 ft">3,368 m</span>): snow and precipitation</h2>
     <div class="legst" style="border-left-color:var(--teal)">
       <div class="legname">Red Mountain Pass SNOTEL <span class="u" data-m="(3,371 m)" data-us="(11,060 ft)">(3,371 m)</span></div>
       <div class="leg">
@@ -120,18 +120,18 @@ h2{font-size:22px;margin-bottom:6px}
       </div>
     </div>
     <div class="legst" style="border-left-color:var(--violet)">
-      <div class="legname" style="color:var(--violet)">Senator Beck Study Plot <span class="u" data-m="(3,722 m)" data-us="(12,210 ft)">(3,722 m)</span>: everything in purple</div>
+      <div class="legname" style="color:var(--violet)">Swamp Angel Study Plot <span class="u" data-m="(3,368 m)" data-us="(11,050 ft)">(3,368 m)</span>: everything in purple</div>
       <div class="leg">
         <span><i class="sw" style="background:var(--violet)"></i><span>Estimated new snow (right-hand bar each day)</span></span>
         <span><i class="ln" style="border-width:2px;border-color:var(--violet)"></i><span>Snow depth</span></span>
-        <span><i class="ln" style="border-top-style:dotted;border-width:3px;border-color:var(--violet)"></i><span>Snow water equivalent gained (right axis; no precipitation gauge)</span></span>
+        <span><i class="ln" style="border-top-style:dotted;border-width:3px;border-color:var(--violet)"></i><span>Precipitation (right axis)</span></span>
       </div>
     </div>
     <div class="leg">
       <span><span style="color:var(--red)">▼</span><span>Avalanche(s) reported (<span style="color:var(--green)">▼</span> loose only). Above each cluster: the number of avalanches reported and a rose of their aspect and elevation</span></span>
     </div>
     <div class="fig" id="f-snow" style="min-height:380px"></div>
-    <p class="note">The Senator Beck readings in CAIC's feed have a gap from October 30 to December 21, 2026, so its purple lines are blank then. <a href="#about-snow">How to read this chart</a></p>
+    <p class="note"><a href="#about-snow">How to read this chart</a></p>
   </section>
 
 
@@ -192,7 +192,7 @@ h2{font-size:22px;margin-bottom:6px}
 
   <section class="card" id="about-snow">
     <h2>About the snow and precipitation chart</h2>
-    <p class="note">SNOTEL sites don't measure new snowfall directly. "Estimated new snow" is the day's rise in snow depth, so it undercounts when new snow settles the same day and shows nothing on days when settling outweighs snowfall. Precipitation comes from the gauge, which catches rain and snow alike; snow water equivalent gained is the day's rise in water stored in the snowpack. When precipitation is high but the snowpack gains little or nothing, the day was mostly rain (or the snow melted). The snow pillow and the precipitation gauge both drift with temperature: in a cold snap the snowpack can bridge over the pillow and read low, then read higher again as it warms, and the gauge's reading rises and falls through the day. So small gains on a day when the snow depth didn't rise are not counted as snow water gained or precipitation: a day's water counts only if the snow depth rose that day or the gauge caught 5 mm (0.2 in) or more. Hover over a day to see the raw readings. Above the chart, each red number and small rose summarises a cluster of reported avalanches (days close together are grouped): the number is how many were reported, and the rose shows their aspect and elevation the same way as the large rose below, with N at the top and the outer ring below treeline. Hover over a rose for its dates and counts. The snow depth line and the area under it are coloured by a faceting index worked out at each day's coldest snow surface. The temperature gradient needed for faceting depends on how cold the snow is: about 1 °C per 10 cm when the snowpack is near 0 °C, 2 °C per 10 cm at −5 °C and 3 °C per 10 cm at −10 °C (rising by 1 °C per 10 cm for every 5 °C colder). For the snow surface the page uses the day's lowest snow surface temperature at the Senator Beck Study Plot (USGS station USSBK), worked out from the longwave radiation the snow gives off. On clear nights the snow surface is often 5–10 °C colder than the air. If there is no surface reading it uses the day's lowest dew point at Senator Beck, which usually lands between the air temperature and the real surface (but can be much colder than the surface in very dry air), and as a last resort the SNOTEL air low. Hover over a day to see which was used. The ground is taken at 0 °C; the page works out the gradient through the snowpack and divides it by the critical gradient for the mean snowpack temperature (halfway between 0 °C and the surface). An index of 1 is the threshold; higher means faster facet growth. Green is under 1 (rounding more likely), yellow 1–1.5, orange 1.5–2 and red 2 or more. The coldest surface usually comes at night, so this shows each day's strongest gradient, not how long it lasted. It is a bulk estimate for the whole snowpack: it ignores snow density, layering and crusts, and the strongest gradients are usually in the top few centimetres, so near-surface faceting can be stronger than shown. Treat it as a guide to when conditions favour faceting, not a measurement. The teal label over a group of new-snow bars is that storm's total new snow (days of new snow in a row, allowing one day's lull), shown for storms of 2.5 cm (1 in) or more; on narrow screens only storms of 10 cm (4 in) or more are labelled. The precipitation and snow water axis stops at 50 mm (2 in); a day above that is drawn at the top with its value printed beside it.</p>
+    <p class="note">SNOTEL sites don't measure new snowfall directly. "Estimated new snow" is the day's rise in snow depth, so it undercounts when new snow settles the same day and shows nothing on days when settling outweighs snowfall. Precipitation comes from the gauge, which catches rain and snow alike; snow water equivalent gained is the day's rise in water stored in the snowpack. When precipitation is high but the snowpack gains little or nothing, the day was mostly rain (or the snow melted). The snow pillow and the precipitation gauge both drift with temperature: in a cold snap the snowpack can bridge over the pillow and read low, then read higher again as it warms, and the gauge's reading rises and falls through the day. So small gains on a day when the snow depth didn't rise are not counted as snow water gained or precipitation: a day's water counts only if the snow depth rose that day or the gauge caught 5 mm (0.2 in) or more. Hover over a day to see the raw readings. Above the chart, each red number and small rose summarises a cluster of reported avalanches (days close together are grouped): the number is how many were reported, and the rose shows their aspect and elevation the same way as the large rose below, with N at the top and the outer ring below treeline. Hover over a rose for its dates and counts. The snow depth line and the area under it are coloured by a faceting index worked out at each day's coldest snow surface. The temperature gradient needed for faceting depends on how cold the snow is: about 1 °C per 10 cm when the snowpack is near 0 °C, 2 °C per 10 cm at −5 °C and 3 °C per 10 cm at −10 °C (rising by 1 °C per 10 cm for every 5 °C colder). For the snow surface the page uses the day's lowest snow surface temperature at the Swamp Angel Study Plot (CASWP), worked out from the longwave radiation the snow gives off (the Senator Beck Study Plot when Swamp Angel is out). On clear nights the snow surface is often 5–10 °C colder than the air. If there is no surface reading it uses the day's lowest dew point at Swamp Angel, which usually lands between the air temperature and the real surface (but can be much colder than the surface in very dry air), and as a last resort the SNOTEL air low. Hover over a day to see which was used. The ground is taken at 0 °C; the page works out the gradient through the snowpack and divides it by the critical gradient for the mean snowpack temperature (halfway between 0 °C and the surface). An index of 1 is the threshold; higher means faster facet growth. Green is under 1 (rounding more likely), yellow 1–1.5, orange 1.5–2 and red 2 or more. The coldest surface usually comes at night, so this shows each day's strongest gradient, not how long it lasted. It is a bulk estimate for the whole snowpack: it ignores snow density, layering and crusts, and the strongest gradients are usually in the top few centimetres, so near-surface faceting can be stronger than shown. Treat it as a guide to when conditions favour faceting, not a measurement. The teal label over a group of new-snow bars is that storm's total new snow (days of new snow in a row, allowing one day's lull), shown for storms of 2.5 cm (1 in) or more; on narrow screens only storms of 10 cm (4 in) or more are labelled. The precipitation and snow water axis stops at 50 mm (2 in); a day above that is drawn at the top with its value printed beside it.</p>
   </section>
 
   <section class="card" id="avmap-card">
@@ -204,7 +204,7 @@ h2{font-size:22px;margin-bottom:6px}
 
   <footer class="credits">
     <p><b>Data credits.</b> Red Mountain Pass: <a href="https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=713">USDA NRCS SNOTEL site Red Mountain Pass (713)</a>, 11,060 ft. Snow depth, snow water equivalent, daily precipitation, temperature and density are NRCS daily values, converted to metric. Precipitation and temperature days run midnight to midnight Pacific Standard Time, as NRCS reports them. The faceting colours, storm totals, temperature chart and summary numbers use Red Mountain Pass.</p>
-    <p>Senator Beck Study Plot: USGS station USSBK (12,210 ft, about 1.5 km northwest of Red Mountain Pass), from the <a href="https://avalanche.state.co.us/weather/weather-stations/USSBK">Colorado Avalanche Information Center weather station network</a>. Snow depth and snow water equivalent are the last hourly readings of each Mountain Time day; new snow and snow water gained follow the same rules as Red Mountain Pass, and there is no precipitation gauge. CAIC's feed has no USSBK readings from October 30 to December 21, 2026. Snow surface temperature comes from its outgoing longwave radiation (emissivity 0.99); dew point from USSBK or the Center for Snow and Avalanche Studies station at the same plot (CASBK); daily lows over Mountain Time days.</p>
+    <p>Swamp Angel Study Plot: Center for Snow and Avalanche Studies station CASWP (11,050 ft, about 1.5 km northwest of Red Mountain Pass, in a sheltered opening in the trees), from the <a href="https://avalanche.state.co.us/weather/weather-stations/CASWP">Colorado Avalanche Information Center weather station network</a>. Snow depth and snow water equivalent are the last hourly readings of each Mountain Time day; daily precipitation is the sum of the hourly gauge readings (days with fewer than 18 hourly readings are left blank); new snow, precipitation and snow water gained follow the same rules as Red Mountain Pass. Snow surface temperature comes from its outgoing longwave radiation (emissivity 0.99), and dew point from the same station; when Swamp Angel is out, both come from the Senator Beck Study Plot (USSBK, or CASBK) higher up the basin. Daily lows over Mountain Time days.</p>
     <p>Wind: CAIC ridge-top stations Putney (CAPTY), Eagle (CAEGE) and Kendall Mountain (CAKDL), from the <a href="https://avalanche.state.co.us/weather/weather-stations">CAIC weather station network</a>. Daily values are computed from hourly readings over Mountain Time days.</p>
     <p>Avalanches and danger: <a href="https://avalanche.state.co.us/">Colorado Avalanche Information Center</a> avalanche observations and backcountry forecasts. Reports come from forecasters, ski patrols, highway crews and the public; follow the links for full details, photos and comments.</p>
 
@@ -264,7 +264,7 @@ function hover(f,x,lines){
     }).on('pointerleave',()=>f.tip.style('display','none'));
 }
 function drawSnow(){
-  const f=frame('f-snow',380,'Red Mountain Pass and Senator Beck daily estimated new snow and snow depth in cm, with daily precipitation and snow water equivalent gained in mm on the right axis, and markers and small aspect/elevation roses for each cluster of reported avalanches',46,90),x=xs(f),teal=css('--teal'),slate=css('--slate'),orange=css('--orange'),blue=css('--blue'),violet=css('--violet');
+  const f=frame('f-snow',380,'Red Mountain Pass and Swamp Angel daily estimated new snow and snow depth in cm, with daily precipitation and snow water equivalent gained in mm on the right axis, and markers and small aspect/elevation roses for each cluster of reported avalanches',46,90),x=xs(f),teal=css('--teal'),slate=css('--slate'),orange=css('--orange'),blue=css('--blue'),violet=css('--violet');
   const y=d3.scaleLinear([0,Math.max(cv.snow(10),d3.max(rows,r=>Math.max(r.ns||0,r.dep||0,r.gdep||0,r.gns||0)))*1.08],[f.ih,0]).nice();
   const W2=U==='us'?2:50,y2=d3.scaleLinear([0,W2],[f.ih,0]).clamp(true); // capped at 2 in / 50 mm; bigger days sit at the top with their value
   grid(f,y);yaxis(f,y,false,`Snow (${u('snow')})`);{const wt=yaxis(f,y2,true,'');wt.append('tspan').style('fill',orange).text('Precip');wt.append('tspan').text(' / ');wt.append('tspan').style('fill',blue).text('SWE');wt.append('tspan').text(` (${u('water')})`);}
@@ -276,7 +276,7 @@ function drawSnow(){
   const depArea=d3.area().defined(def).x(cx).y0(f.ih).y1(r=>y(r.dep)),depLine=d3.line().defined(def).x(cx).y(r=>y(r.dep));
   f.g.append('path').datum(rows).attr('fill',`url(#${gid})`).attr('fill-opacity',.24).attr('d',depArea);
   f.g.append('g').selectAll('rect').data(rows.filter(r=>r.ns>0)).join('rect').attr('x',r=>x(r.date)+bo).attr('width',bw).attr('y',r=>y(r.ns)).attr('height',r=>f.ih-y(r.ns)).attr('rx',1.5).attr('fill',teal);
-  // Senator Beck new snow: right half of each day
+  // Swamp Angel new snow: right half of each day
   f.g.append('g').selectAll('rect').data(rows.filter(r=>r.gns>0)).join('rect').attr('x',r=>x(r.date)+x.bandwidth()*.5).attr('width',bw).attr('y',r=>y(r.gns)).attr('height',r=>f.ih-y(r.gns)).attr('rx',1.5).attr('fill',violet).attr('fill-opacity',.85);
   // storm totals: days of new snow in a row (a one-day lull allowed) summed and labelled above the storm's tallest bar
   const storms=[];let cur=null,gap=0;
@@ -294,19 +294,19 @@ function drawSnow(){
   f.g.append('path').datum(rows).attr('fill','none').attr('stroke',`url(#${gid})`).attr('stroke-width',2.6).attr('stroke-linejoin','round').attr('d',depLine);
   { // station names at the end of each snow depth line
     const lastL=[...rows].reverse().find(r=>r.dep!=null),lastG=[...rows].reverse().find(r=>r.gdep!=null);
-    const labs=[];if(lastL)labs.push({t:'Red Mountain Pass',y:y(lastL.dep),c:css('--ink')});if(lastG)labs.push({t:'Senator Beck',y:y(lastG.gdep),c:violet});
+    const labs=[];if(lastL)labs.push({t:'Red Mountain Pass',y:y(lastL.dep),c:css('--ink')});if(lastG)labs.push({t:'Swamp Angel',y:y(lastG.gdep),c:violet});
     labs.sort((a,b)=>a.y-b.y);if(labs.length===2){const gap=13-(labs[1].y-labs[0].y);if(gap>0){labs[0].y-=gap/2;labs[1].y+=gap/2;}}
     labs.forEach((l,i)=>{l.y+=(labs.length===2&&i===0)?-8:labs.length===2?14:-8;});
     f.g.append('g').selectAll('text').data(labs).join('text').attr('x',f.iw-4).attr('y',l=>l.y).attr('text-anchor','end').attr('font-size',12).attr('font-weight',600)
       .attr('fill',l=>l.c).attr('paint-order','stroke').attr('stroke',css('--panel')).attr('stroke-width',3).text(l=>l.t);
   }
-  f.g.append('path').datum(rows).attr('fill','none').attr('stroke',violet).attr('stroke-width',2).attr('stroke-dasharray','2 3').attr('stroke-linecap','round').attr('d',d3.line().defined(r=>r.gsg!=null).x(cx).y(r=>y2(r.gsg)));
-  f.g.append('g').selectAll('circle').data(rows.filter(r=>r.gsg!=null)).join('circle').attr('cx',cx).attr('cy',r=>y2(r.gsg)).attr('r',2.2).attr('fill',violet);
+  f.g.append('path').datum(rows).attr('fill','none').attr('stroke',violet).attr('stroke-width',2).attr('stroke-dasharray','2 3').attr('stroke-linecap','round').attr('d',d3.line().defined(r=>r.gpr!=null).x(cx).y(r=>y2(r.gpr)));
+  f.g.append('g').selectAll('circle').data(rows.filter(r=>r.gpr!=null)).join('circle').attr('cx',cx).attr('cy',r=>y2(r.gpr)).attr('r',2.2).attr('fill',violet);
   f.g.append('path').datum(rows).attr('fill','none').attr('stroke',orange).attr('stroke-width',2).attr('stroke-dasharray','2 3').attr('stroke-linecap','round').attr('d',d3.line().defined(r=>r.pr!=null).x(cx).y(r=>y2(r.pr)));
   f.g.append('g').selectAll('circle').data(rows.filter(r=>r.pr!=null)).join('circle').attr('cx',cx).attr('cy',r=>y2(r.pr)).attr('r',2.5).attr('fill',orange);
   f.g.append('path').datum(rows).attr('fill','none').attr('stroke',blue).attr('stroke-width',2.4).attr('stroke-linejoin','round').attr('d',d3.line().defined(r=>r.sg!=null).x(cx).y(r=>y2(r.sg)));
   f.g.append('g').selectAll('circle').data(rows.filter(r=>r.sg>0)).join('circle').attr('cx',cx).attr('cy',r=>y2(r.sg)).attr('r',3).attr('fill',blue);
-  const over=rows.flatMap(r=>[['pr',orange],['sg',blue],['gsg',violet]].filter(([k])=>r[k]!=null&&r[k]>W2).map(([k,c])=>({r,k,c})));
+  const over=rows.flatMap(r=>[['pr',orange],['sg',blue],['gpr',violet]].filter(([k])=>r[k]!=null&&r[k]>W2).map(([k,c])=>({r,k,c})));
   f.g.append('g').selectAll('text').data(over).join('text').attr('x',o=>cx(o.r)+5).attr('y',(o,i)=>9+12*over.slice(0,i).filter(p=>p.r===o.r).length)
     .style('fill',o=>o.c).style('font-size','11px').style('font-weight',600).text(o=>'↑ '+o.r[o.k].toFixed(u('wd'))+' '+u('water'));
   const avc=avDayCount(),avRed=css('--red');
@@ -332,7 +332,7 @@ function drawSnow(){
     if(firstX>cap.length*6.2+8)rg.append('text').attr('x',firstX-6).attr('y',-29-2*RR).attr('text-anchor','end').style('fill',avRed).style('font-size','12px').text(cap);}
   pillG.raise();
   xaxis(f,x);
-  hover(f,x,r=>[...(avc[r.date]?['▼ Avalanches reported: '+avc[r.date]]:[]),'Red Mountain Pass','  new snow: '+fx(r.ns,0,u('snow')),'  snow depth: '+fx(r.dep,0,u('snow'))+(r.ch==null?'':' ('+(r.ch>0?'+':r.ch<0?'−':'±')+Math.abs(Math.round(r.ch))+' '+u('snow')+')'),...(r.fi==null?[]:['  faceting index: '+r.fi.toFixed(2)+' – '+facName(r.fi),'    snow surface low '+(U==='us'?Math.round(r.tsl*9/5+32)+' °F':r.tsl.toFixed(1)+' °C')+' ('+r.tsrc+')','    gradient '+(U==='us'?(r.tgd*5.49).toFixed(1)+' vs critical '+(r.tcr*5.49).toFixed(1)+' °F per ft':r.tgd.toFixed(1)+' vs critical '+r.tcr.toFixed(1)+' °C per 10 cm')+', snowpack about '+(U==='us'?Math.round(r.tsn*9/5+32)+' °F':r.tsn.toFixed(0)+' °C')]),'  precipitation: '+fx(r.pr,u('wd'),u('water'))+(r.prNoise?' (gauge read '+r.prRaw.toFixed(u('wd'))+' '+u('water')+' with no new snow: not counted)':''),'  snow water equivalent change: '+(r.sc==null?'–':(r.sc>0?'+':r.sc<0?'−':'±')+Math.abs(r.sc).toFixed(u('wd'))+' '+u('water'))+(r.sgNoise?' (snow depth did not rise: not counted as gained)':''),...(r.gdep==null&&r.gswe==null?[]:['Senator Beck (purple)','  new snow: '+fx(r.gns,0,u('snow')),'  snow depth: '+fx(r.gdep,0,u('snow')),'  snow water equivalent change: '+(r.gsc==null?'–':(r.gsc>0?'+':r.gsc<0?'−':'±')+Math.abs(r.gsc).toFixed(u('wd'))+' '+u('water'))])]);
+  hover(f,x,r=>[...(avc[r.date]?['▼ Avalanches reported: '+avc[r.date]]:[]),'Red Mountain Pass','  new snow: '+fx(r.ns,0,u('snow')),'  snow depth: '+fx(r.dep,0,u('snow'))+(r.ch==null?'':' ('+(r.ch>0?'+':r.ch<0?'−':'±')+Math.abs(Math.round(r.ch))+' '+u('snow')+')'),...(r.fi==null?[]:['  faceting index: '+r.fi.toFixed(2)+' – '+facName(r.fi),'    snow surface low '+(U==='us'?Math.round(r.tsl*9/5+32)+' °F':r.tsl.toFixed(1)+' °C')+' ('+r.tsrc+')','    gradient '+(U==='us'?(r.tgd*5.49).toFixed(1)+' vs critical '+(r.tcr*5.49).toFixed(1)+' °F per ft':r.tgd.toFixed(1)+' vs critical '+r.tcr.toFixed(1)+' °C per 10 cm')+', snowpack about '+(U==='us'?Math.round(r.tsn*9/5+32)+' °F':r.tsn.toFixed(0)+' °C')]),'  precipitation: '+fx(r.pr,u('wd'),u('water'))+(r.prNoise?' (gauge read '+r.prRaw.toFixed(u('wd'))+' '+u('water')+' with no new snow: not counted)':''),'  snow water equivalent change: '+(r.sc==null?'–':(r.sc>0?'+':r.sc<0?'−':'±')+Math.abs(r.sc).toFixed(u('wd'))+' '+u('water'))+(r.sgNoise?' (snow depth did not rise: not counted as gained)':''),...(r.gdep==null&&r.gswe==null&&r.gpr==null?[]:['Swamp Angel (purple)','  new snow: '+fx(r.gns,0,u('snow')),'  snow depth: '+fx(r.gdep,0,u('snow')),'  precipitation: '+fx(r.gpr,u('wd'),u('water'))+(r.gprNoise?' (gauge read '+r.gprRaw.toFixed(u('wd'))+' with no new snow: not counted)':''),'  snow water equivalent change: '+(r.gsc==null?'–':(r.gsc>0?'+':r.gsc<0?'−':'±')+Math.abs(r.gsc).toFixed(u('wd'))+' '+u('water'))])]);
 }
 function drawTemp(){
   const f=frame('f-temp',240,'Red Mountain Pass daily average temperature with low-to-high range in °C, with estimated freezing level in metres on the right axis',62),x=xs(f),v=css('--violet'),blue=css('--blue');
@@ -504,7 +504,7 @@ function drawDanger(){
   xaxis(f,x);
   hover(f,x,r=>{const d=danger[r.date];if(!d)return ['No CAIC forecast on record this day'];return bands.map(([k,lab])=>`${lab} treeline: ${DG[d[k]][0]}`);});
 }
-// Faceting index. The snow surface is taken at the day's lowest snow surface temperature at the Senator Beck
+// Faceting index. The snow surface is taken at the day's lowest snow surface temperature at the Swamp Angel
 // station (from longwave radiation), or its lowest dew point when there's no surface reading, or the SNOTEL air low as a last
 // resort; never above 0 °C. The ground is at 0 °C. The temperature gradient through the snowpack is compared with a
 // critical gradient that depends on the mean snowpack temperature Tm (halfway between ground and surface):
@@ -572,11 +572,11 @@ const drawAll=()=>{if(rows.length){drawSnow();drawDanger();drawTemp();drawWind()
 const kpi=(id,val,unit,tail)=>document.getElementById(id).replaceChildren(val==null?'–':val+' ',Object.assign(document.createElement('small'),{textContent:val==null?'':unit+(tail?' · '+tail:'')}));
 const histP=fetch('avalanches_history.json').then(r=>r.ok?r.json():null).then(h=>{hist=(h&&h.avalanches)||[];}).catch(()=>{hist=[];});
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(async d=>{await histP;
-  rows=d.rows.map(r=>({date:r.date,dep:r.rm_depth_cm,swe:r.rm_swe_mm,pr:r.rm_prcp_mm,tavg:r.rm_tavg_c,tmax:r.rm_tmax_c,tmin:r.rm_tmin_c,den:r.rm_density_pct,w:r.put_wind_kmh,g:r.put_gust_kmh,dir:r.put_wdir_deg,hrs:r.put_hours,w_put:r.put_wind_kmh,g_put:r.put_gust_kmh,dir_put:r.put_wdir_deg,hrs_put:r.put_hours,w_egl:r.egl_wind_kmh,g_egl:r.egl_gust_kmh,dir_egl:r.egl_wdir_deg,hrs_egl:r.egl_hours,w_kdl:r.kdl_wind_kmh,g_kdl:r.kdl_gust_kmh,dir_kdl:r.kdl_wdir_deg,hrs_kdl:r.kdl_hours,tsfc:r.sfc_min_c,tdmin:r.td_min_c,gdep:r.sb_depth_cm,gswe:r.sb_swe_mm,gpr:null})).sort((a,b)=>a.date<b.date?-1:1);
+  rows=d.rows.map(r=>({date:r.date,dep:r.rm_depth_cm,swe:r.rm_swe_mm,pr:r.rm_prcp_mm,tavg:r.rm_tavg_c,tmax:r.rm_tmax_c,tmin:r.rm_tmin_c,den:r.rm_density_pct,w:r.put_wind_kmh,g:r.put_gust_kmh,dir:r.put_wdir_deg,hrs:r.put_hours,w_put:r.put_wind_kmh,g_put:r.put_gust_kmh,dir_put:r.put_wdir_deg,hrs_put:r.put_hours,w_egl:r.egl_wind_kmh,g_egl:r.egl_gust_kmh,dir_egl:r.egl_wdir_deg,hrs_egl:r.egl_hours,w_kdl:r.kdl_wind_kmh,g_kdl:r.kdl_gust_kmh,dir_kdl:r.kdl_wdir_deg,hrs_kdl:r.kdl_hours,tsfc:r.sfc_min_c,tdmin:r.td_min_c,gdep:r.sa_depth_cm,gswe:r.sa_swe_mm,gpr:r.sa_prcp_mm})).sort((a,b)=>a.date<b.date?-1:1);
   danger=Object.fromEntries((d.danger||[]).map(x=>[x.date,x]));
   avs=(d.avalanches||[]).slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
   rows.forEach((r,i)=>{const p=i>0?rows[i-1].dep:null,ps=i>0?rows[i-1].swe:null;r.ch=(r.dep!=null&&p!=null)?r.dep-p:null;r.ns=r.ch==null?null:Math.max(0,r.ch);r.sc=(r.swe!=null&&ps!=null)?Math.round((r.swe-ps)*10)/10:null;r.prRaw=r.pr;r.sgRaw=r.sc==null?null:Math.max(0,r.sc);r.real=r.ns>0||(r.prRaw!=null&&r.prRaw>=5);r.prNoise=r.pr!=null&&r.pr>0&&!r.real;if(r.prNoise)r.pr=0;r.sgNoise=r.sgRaw>0&&!r.real;r.sg=r.sgRaw==null?null:(r.sgNoise?0:r.sgRaw);r.fl=r.tavg==null?null:GB_ELEV+r.tavg*200;r.tg=(r.tavg==null||r.dep==null||r.dep<=0)?null:Math.max(0,-r.tavg)/r.dep*10;r.fi=facIndex(r);
-    // Senator Beck: same rules as Red Mountain Pass
+    // Swamp Angel: same rules as Red Mountain Pass
     const gp=i>0?rows[i-1].gdep:null,gps=i>0?rows[i-1].gswe:null;r.gch=(r.gdep!=null&&gp!=null)?r.gdep-gp:null;r.gns=r.gch==null?null:Math.max(0,r.gch);r.gsc=(r.gswe!=null&&gps!=null)?Math.round((r.gswe-gps)*10)/10:null;r.gprRaw=r.gpr;const greal=r.gns>0||(r.gpr!=null&&r.gpr>=5);r.gprNoise=r.gpr!=null&&r.gpr>0&&!greal;if(r.gprNoise)r.gpr=0;r.gsg=r.gsc==null?null:(r.gsc>0&&greal?r.gsc:0);});
   raw=rows;
   applyUnits(false);

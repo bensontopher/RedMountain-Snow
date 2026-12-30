@@ -5,7 +5,7 @@ Daily snow, weather and avalanche information for Red Mountain Pass, Colorado (U
 Live page: https://bensontopher.github.io/RedMountain-Snow/
 
 - Snow, precipitation and temperature: USDA NRCS SNOTEL Red Mountain Pass (713), 11,060 ft
-- Second snow site and snow surface temperature: Senator Beck Study Plot (USGS station USSBK), 12,210 ft, via the Colorado Avalanche Information Center (CAIC)
+- Second snow and precipitation site, snow surface temperature: Swamp Angel Study Plot (CSAS station CASWP), 11,050 ft, via the Colorado Avalanche Information Center (CAIC); Senator Beck (USSBK) as backup for surface temperature
 - Ridgetop wind: Putney (CAPTY), Eagle (CAEGE) and Kendall Mountain (CAKDL), via CAIC
 - Avalanche danger and reported avalanches: CAIC
 
