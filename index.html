@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Mountain Pass snow and avalanche tracker 2026–27</title>
+<meta name="description" content="Daily snow, temperature and wind around Red Mountain Pass, Colorado, for the 2026–27 season: Red Mountain Pass SNOTEL and Senator Beck snow depth, snow water equivalent, precipitation and temperature, ridgetop wind from Putney, Eagle and Kendall Mountain, CAIC avalanche danger and reported avalanches. Metric or English units.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500&display=swap');
+:root{color-scheme:light dark;--bg:#f8f7f4;--panel:#ffffff;--ink:#1d1a17;--mute:#635c55;--line:#e4dfd8;--grid:#efebe5;--blue:#1f6fd1;--teal:#0f9a8a;--orange:#d0602a;--violet:#6a4ce2;--gold:#c98a00;--red:#c4362c;--slate:#6b7c8c;--sand:#b5652e;--green:#3c9a3f;--sky:#dce8f3;--ridge:#5f7a93;--dloose:#8fcf87;--slab:#9b8576;--fac1:#d9a400}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13110f;--panel:#1c1916;--ink:#efe9e2;--mute:#a69d93;--line:#332e29;--grid:#26221e;--blue:#5aa2f0;--teal:#3cc8b4;--orange:#f08a52;--violet:#9c8af0;--gold:#e6b23c;--red:#ff6b5e;--slate:#9aaabb;--sand:#e09a63;--green:#6cc46a;--dloose:#b4e6ad;--slab:#b8a395;--fac1:#f0c53a;--sky:#16202b;--ridge:#8aa3bb}}
+:root[data-theme=dark]{--bg:#13110f;--panel:#1c1916;--ink:#efe9e2;--mute:#a69d93;--line:#332e29;--grid:#26221e;--blue:#5aa2f0;--teal:#3cc8b4;--orange:#f08a52;--violet:#9c8af0;--gold:#e6b23c;--red:#ff6b5e;--slate:#9aaabb;--sand:#e09a63;--green:#6cc46a;--dloose:#b4e6ad;--slab:#b8a395;--fac1:#f0c53a;--sky:#16202b;--ridge:#8aa3bb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;position:relative;background:linear-gradient(to bottom,var(--sky) 0,var(--bg) 520px) no-repeat,var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;color:var(--ridge);opacity:.16}
+.backdrop svg{width:100%;height:100%}
+.ridges{position:absolute;left:0;top:0;width:100%;height:min(340px,48vw);pointer-events:none;color:var(--ridge);-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent);mask-image:linear-gradient(to bottom,#000 60%,transparent)}
+.wrap{position:relative;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+.sub{color:var(--mute);margin:6px 0 0}
+.dgnow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:4px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.dgnow b{font-weight:600}.dgnow .bands{display:flex;gap:10px;flex-wrap:wrap}.dgnow .band{display:flex;align-items:center;gap:6px}
+.dgnow .sq{width:14px;height:14px;border-radius:2px;display:inline-block;border:1px solid var(--line)}.dgnow .pr{color:var(--mute)}.dgnow[hidden]{display:none}
+.elev{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--sand);background:var(--panel);border-radius:0 8px 8px 0;font-size:15px;max-width:76ch}
+.elev a{color:var(--blue)}
+.top{margin-bottom:20px}
+.unitbar{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin:-8px 0 14px}
+.unitbar .seg{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 20px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi span{display:block;color:var(--mute);font-size:14px}
+.big{font-size:clamp(30px,4vw,40px);font-variant-numeric:tabular-nums}
+.big small{font-size:18px;color:var(--mute);font-weight:500}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,22px);margin-bottom:16px}
+h2{font-size:22px;margin-bottom:6px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 8px}
+.leg>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legst{border-left:3px solid var(--line);padding:2px 0 0 10px;margin:0 0 8px}.legst .leg{margin:0}
+.legname{font-size:14px;font-weight:600;color:var(--ink);margin:0 0 4px}
+@media (max-width:600px){.leg>span{white-space:normal}}
+.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+.sw.dg{box-shadow:0 0 0 1px var(--line)}
+.ln{width:18px;border-top:2px solid;display:inline-block}
+.fig{position:relative;width:100%}
+.fig svg{display:block;width:100%;overflow:visible}
+.fig text{fill:var(--mute);font:13px Barlow,sans-serif}
+.fig .ax path,.fig .ax line{stroke:var(--line)}
+.fig .gr line{stroke:var(--grid)}
+.fig .xax .tick line{stroke:var(--mute);stroke-opacity:.7}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.14);border-radius:8px;padding:7px 10px;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;display:none;z-index:2}
+.note{color:var(--mute);font-size:14px;margin:8px 0 0}
+.err{color:var(--orange);padding:20px 0}
+.avgrid{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:20px;align-items:start}
+@media (max-width:760px){.avgrid{grid-template-columns:1fr}}
+.rosebox{text-align:center}
+.rosebox svg{width:100%;max-width:420px;height:auto}
+.rosebox text{font:13px Barlow,sans-serif;fill:var(--ink)}
+.rosebox .cnt{font-weight:600;font-size:15px}
+.rosebox .dir{font:600 17px 'Barlow Semi Condensed',Barlow,sans-serif;fill:var(--ink)}
+.rosebox .cell{stroke:var(--mute);stroke-width:1}
+.rosebox .spoke{stroke:var(--mute);stroke-width:.8;opacity:.7}
+.roseleg{justify-content:center;margin:2px 0 0;font-size:13px}
+.rosenote{color:var(--mute);font-size:14px;margin:4px 0 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 8px}
+.seg button{font:14px Barlow,sans-serif;background:var(--panel);color:var(--mute);border:0;padding:5px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;align-items:center}
+.chips .lab{font-size:13px;color:var(--mute);margin-right:2px}
+.chips button{font:13px Barlow,sans-serif;background:var(--panel);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+.chips button small{opacity:.7;margin-left:4px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.chips .clr{border-style:dashed}
+.avtable{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.avtable th{text-align:left;color:var(--mute);font-weight:500;border-bottom:1px solid var(--line);padding:6px 8px 6px 0;white-space:nowrap}
+.avtable td{border-bottom:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top}
+.avtable a{color:var(--blue)}
+.avtable .sub{color:var(--mute);font-size:13px;margin:0}
+.tablewrap{overflow-x:auto;max-height:520px;overflow-y:auto}
+.avtable thead th{position:sticky;top:0;background:var(--panel);z-index:1}
+#avmap{height:min(560px,75vh);border-radius:8px;border:1px solid var(--line);margin-top:10px;z-index:0}
+#avmap .leaflet-popup-content{font:14px/1.4 inherit;margin:10px 12px}
+#avmap .leaflet-popup-content p{margin:2px 0}
+#avmap .path-tip{font-size:13px}
+#avmap .path-pop .leaflet-popup-content p{margin:3px 0}
+.credits{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.credits p{margin:6px 0}
+.credits a{color:var(--blue)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><path d="M260 256Q258 260 255 263Q253 265 250 268Q248 270 245 271Q242 273 240 275Q238 278 234 281Q230 284 225 283Q220 282 217 280Q213 277 209 275Q205 273 203 270Q200 267 199 264Q198 260 201 257Q203 253 207 251Q210 249 213 247Q216 245 219 245Q223 244 227 244Q230 245 234 242Q239 240 245 239Q252 238 256 241Q260 244 261 248Q262 252 260 256Z M289 252Q286 260 280 265Q275 271 271 275Q267 280 261 283Q254 285 250 290Q245 295 238 302Q230 308 220 306Q211 304 204 299Q197 294 189 290Q181 287 175 281Q170 275 168 267Q167 260 171 253Q175 247 183 243Q191 239 196 235Q202 231 209 229Q216 228 223 229Q230 229 239 224Q248 219 261 217Q274 215 281 221Q289 228 291 236Q293 245 289 252Z M319 248Q313 260 305 268Q298 276 291 283Q285 290 276 294Q267 298 260 305Q253 313 241 323Q230 333 216 330Q201 327 191 319Q180 311 168 306Q156 300 148 291Q140 282 137 271Q135 260 142 250Q148 240 160 234Q171 228 179 222Q188 216 198 214Q209 212 220 213Q230 214 243 207Q256 199 276 196Q295 193 307 202Q319 211 322 224Q325 237 319 248Z M349 245Q341 260 331 271Q320 282 312 291Q303 300 291 305Q279 310 270 320Q260 330 245 344Q230 357 211 353Q192 349 178 339Q164 328 148 321Q131 314 120 302Q110 289 107 275Q104 260 112 247Q121 233 136 225Q152 217 163 210Q173 202 188 199Q202 196 216 197Q230 199 248 189Q265 179 291 174Q317 170 333 183Q349 195 353 212Q357 229 349 245Z M379 241Q369 260 356 274Q343 287 332 299Q322 310 306 316Q291 323 280 335Q268 348 249 364Q230 381 206 376Q182 371 165 358Q147 345 127 336Q107 327 93 312Q79 297 76 278Q72 260 83 243Q93 227 113 217Q132 207 146 197Q159 187 177 184Q195 180 213 182Q230 184 252 171Q274 158 306 153Q339 148 359 163Q379 179 383 200Q388 221 379 241Z M408 237Q397 260 381 276Q365 293 353 306Q340 320 322 328Q303 336 289 350Q276 365 253 385Q230 405 201 399Q172 393 152 378Q131 362 106 351Q82 341 66 322Q49 304 45 282Q41 260 53 240Q66 220 89 208Q113 196 129 184Q145 172 167 168Q188 164 209 166Q230 168 256 153Q283 138 322 132Q361 125 384 144Q408 163 414 188Q420 214 408 237Z M438 233Q424 260 406 279Q388 298 373 314Q359 330 337 339Q315 348 299 365Q283 383 257 406Q230 430 196 422Q163 415 138 397Q114 379 86 367Q58 354 38 333Q19 311 14 286Q9 260 24 237Q39 213 66 199Q93 185 112 172Q131 158 156 153Q181 148 206 151Q230 153 261 135Q292 118 337 110Q382 103 410 125Q438 147 445 176Q452 206 438 233Z M468 229Q452 260 431 282Q410 304 393 322Q377 340 352 350Q328 361 309 381Q291 400 260 427Q230 454 192 446Q153 437 125 417Q98 397 65 382Q33 367 11 343Q-11 319 -17 289Q-22 260 -6 233Q11 207 43 191Q74 175 95 159Q117 143 146 138Q175 132 202 135Q230 138 265 118Q300 97 352 89Q404 80 436 105Q468 130 476 164Q483 198 468 229Z M1279 176Q1278 180 1274 182Q1270 185 1268 187Q1266 189 1265 191Q1263 194 1261 197Q1259 201 1255 203Q1250 205 1245 203Q1241 201 1237 199Q1232 198 1228 196Q1223 194 1223 191Q1222 187 1222 183Q1222 180 1223 177Q1223 174 1226 171Q1229 169 1233 167Q1236 166 1240 166Q1244 165 1247 164Q1250 162 1255 159Q1260 156 1266 157Q1272 158 1274 161Q1277 165 1279 169Q1281 172 1279 176Z M1309 172Q1305 180 1298 185Q1290 190 1286 194Q1282 197 1279 202Q1276 207 1272 214Q1268 222 1259 226Q1250 230 1241 226Q1232 222 1223 219Q1215 216 1206 213Q1197 209 1195 201Q1194 194 1194 187Q1194 180 1196 174Q1197 167 1203 162Q1209 158 1216 155Q1223 152 1230 151Q1237 151 1244 148Q1250 145 1260 138Q1271 132 1282 133Q1293 135 1299 143Q1304 150 1308 158Q1312 165 1309 172Z M1338 169Q1333 180 1322 187Q1310 195 1304 200Q1298 206 1294 213Q1289 221 1283 232Q1277 243 1264 248Q1250 254 1236 248Q1223 243 1210 238Q1197 234 1184 229Q1170 223 1168 212Q1166 201 1166 190Q1167 180 1169 170Q1170 161 1179 153Q1188 146 1199 142Q1209 138 1220 137Q1231 136 1240 132Q1250 127 1266 117Q1281 108 1298 110Q1315 113 1323 124Q1332 135 1337 146Q1343 157 1338 169Z M1367 165Q1361 180 1345 190Q1330 200 1322 207Q1314 215 1308 224Q1303 234 1294 249Q1286 263 1268 271Q1250 279 1232 271Q1214 263 1197 258Q1180 252 1162 245Q1144 238 1141 223Q1137 207 1138 194Q1139 180 1141 167Q1144 154 1156 145Q1167 135 1181 129Q1195 124 1210 122Q1225 121 1237 115Q1250 110 1271 97Q1292 84 1314 87Q1337 90 1348 105Q1359 121 1366 135Q1374 150 1367 165Z M1397 161Q1388 180 1369 192Q1350 204 1340 214Q1330 223 1323 236Q1316 248 1305 266Q1295 284 1273 294Q1250 304 1227 294Q1205 284 1184 277Q1162 270 1140 261Q1117 252 1113 233Q1109 214 1110 197Q1111 180 1114 164Q1117 148 1132 136Q1147 124 1164 117Q1182 110 1200 108Q1218 106 1234 99Q1250 92 1276 76Q1302 60 1330 64Q1359 68 1372 87Q1386 106 1395 124Q1405 142 1397 161Z M1426 157Q1416 180 1393 195Q1370 209 1358 221Q1346 232 1337 247Q1329 261 1316 283Q1304 305 1277 317Q1250 329 1223 317Q1196 305 1170 297Q1145 288 1118 278Q1091 267 1086 244Q1081 221 1082 201Q1083 180 1087 161Q1091 141 1108 127Q1126 113 1147 104Q1168 96 1190 94Q1212 92 1231 83Q1250 74 1281 55Q1313 36 1347 40Q1380 45 1397 68Q1413 91 1425 113Q1436 135 1426 157Z M1455 154Q1444 180 1417 197Q1390 214 1376 227Q1362 241 1352 258Q1342 275 1328 300Q1313 326 1282 340Q1250 353 1218 340Q1187 326 1157 316Q1127 307 1096 294Q1064 281 1059 255Q1053 228 1054 204Q1056 180 1060 157Q1064 135 1085 118Q1106 101 1130 91Q1155 81 1180 79Q1205 77 1228 67Q1250 57 1287 34Q1323 11 1363 17Q1402 23 1421 49Q1441 76 1454 102Q1467 127 1455 154Z M842 637Q843 640 842 643Q841 645 840 648Q839 651 838 654Q837 657 833 660Q830 662 825 664Q820 665 815 663Q811 661 807 659Q804 657 799 655Q794 654 792 651Q790 647 792 644Q795 640 797 637Q798 635 800 632Q802 630 804 628Q806 626 809 623Q812 621 816 619Q820 617 826 615Q831 614 837 615Q843 617 843 622Q843 627 842 631Q841 635 842 637Z M864 635Q866 640 864 645Q862 650 860 656Q859 661 856 668Q853 674 846 679Q839 684 830 687Q820 690 811 686Q801 683 795 678Q788 673 778 671Q768 668 764 661Q760 655 765 647Q770 640 773 635Q776 629 780 625Q784 620 788 616Q793 612 798 607Q803 602 812 598Q820 594 831 590Q843 587 854 590Q865 593 866 604Q867 615 865 622Q863 630 864 635Z M886 632Q889 640 886 648Q883 655 880 663Q878 672 874 681Q870 691 859 699Q849 707 834 711Q820 715 806 709Q792 704 782 697Q772 690 757 686Q742 682 736 672Q730 662 737 651Q745 640 750 632Q755 624 760 617Q766 610 773 604Q779 598 787 590Q795 582 808 576Q820 570 837 565Q854 561 871 565Q888 570 889 586Q890 602 887 613Q884 624 886 632Z M908 630Q911 640 907 650Q904 660 900 671Q897 682 892 695Q886 708 872 719Q859 729 839 734Q820 740 801 733Q783 725 769 716Q756 706 736 701Q716 696 708 683Q700 669 710 655Q720 640 726 629Q733 619 740 610Q748 601 757 592Q766 584 776 574Q787 563 803 555Q820 547 843 541Q866 534 888 540Q910 547 912 568Q913 589 909 604Q905 619 908 630Z M930 627Q934 640 929 653Q924 665 920 679Q917 693 910 709Q903 726 886 738Q868 751 844 758Q820 764 797 756Q774 747 757 735Q740 723 715 717Q691 711 680 694Q670 677 682 658Q695 640 703 627Q711 613 720 602Q730 591 741 581Q752 570 765 557Q778 544 799 534Q820 524 849 516Q877 508 905 515Q933 523 935 550Q936 577 931 595Q926 614 930 627Z M952 624Q957 640 951 655Q945 671 941 687Q936 703 928 723Q920 743 899 758Q878 773 849 781Q820 789 792 779Q764 768 744 754Q724 740 694 732Q665 725 652 704Q640 684 655 662Q670 640 680 624Q689 608 700 595Q712 581 725 569Q739 556 755 541Q770 525 795 513Q820 501 854 491Q889 481 922 490Q956 500 958 532Q960 564 954 586Q948 609 952 624Z M974 622Q980 640 973 658Q966 676 961 695Q955 714 946 737Q936 760 912 778Q887 796 854 805Q820 814 788 802Q755 790 731 773Q707 756 673 747Q639 739 624 715Q610 691 627 666Q645 640 656 621Q667 603 681 587Q694 571 710 557Q725 542 744 524Q762 506 791 492Q820 477 860 466Q900 455 939 466Q978 477 981 514Q983 551 976 577Q969 604 974 622Z M997 619Q1003 640 995 660Q987 681 981 702Q974 724 964 751Q953 777 925 797Q897 818 859 828Q820 839 783 825Q746 811 719 792Q691 773 652 763Q613 753 596 726Q580 698 600 669Q620 640 633 619Q646 597 661 579Q676 561 694 545Q712 528 733 507Q753 486 787 470Q820 454 866 441Q912 428 956 441Q1001 453 1004 496Q1006 538 998 568Q990 598 997 619Z M1019 617Q1026 640 1017 663Q1008 686 1001 710Q994 735 982 764Q969 794 938 817Q907 840 863 852Q820 864 778 848Q737 832 706 811Q675 789 631 778Q587 767 568 736Q550 706 572 673Q595 640 609 616Q624 592 641 572Q658 551 678 533Q698 515 722 491Q745 467 783 449Q820 431 872 416Q923 402 973 416Q1024 430 1027 478Q1030 526 1021 560Q1012 593 1019 617Z M1475 817Q1476 820 1479 824Q1481 828 1480 832Q1479 836 1475 839Q1471 842 1465 841Q1459 840 1454 838Q1450 836 1447 836Q1443 836 1440 834Q1438 833 1435 831Q1432 830 1426 828Q1421 827 1417 824Q1414 820 1416 816Q1418 812 1421 809Q1425 807 1430 805Q1434 804 1438 802Q1441 800 1446 800Q1450 799 1454 801Q1457 803 1461 804Q1464 805 1468 807Q1472 808 1473 811Q1473 814 1475 817Z M1500 814Q1503 820 1507 828Q1512 835 1510 843Q1509 852 1501 858Q1493 864 1480 862Q1468 861 1459 857Q1450 853 1443 852Q1436 852 1431 848Q1426 845 1420 842Q1415 839 1403 837Q1391 834 1385 827Q1379 820 1382 812Q1385 804 1393 799Q1401 793 1409 790Q1418 787 1426 784Q1433 780 1441 779Q1450 778 1457 782Q1464 787 1472 789Q1479 790 1486 793Q1494 796 1495 802Q1497 809 1500 814Z M1524 811Q1529 820 1536 831Q1542 843 1540 855Q1538 868 1526 877Q1514 886 1495 884Q1477 881 1463 875Q1450 869 1440 869Q1429 868 1421 863Q1413 858 1405 853Q1397 849 1379 845Q1362 841 1352 831Q1343 820 1348 808Q1353 796 1364 788Q1376 780 1389 775Q1403 771 1413 766Q1424 760 1437 759Q1450 757 1461 764Q1472 770 1482 773Q1493 776 1504 780Q1516 784 1518 794Q1520 803 1524 811Z M1549 809Q1555 820 1564 835Q1573 850 1570 867Q1567 884 1551 896Q1535 908 1510 905Q1485 902 1468 894Q1450 886 1436 885Q1423 883 1412 877Q1401 870 1390 864Q1379 859 1356 854Q1333 849 1320 834Q1307 820 1314 804Q1320 788 1336 777Q1351 766 1369 760Q1387 755 1401 747Q1415 740 1433 738Q1450 736 1464 745Q1479 753 1493 757Q1507 761 1522 767Q1537 772 1540 785Q1543 797 1549 809Z M1574 806Q1582 820 1593 839Q1604 858 1600 879Q1597 900 1577 915Q1556 930 1525 926Q1494 922 1472 912Q1450 902 1433 901Q1416 899 1402 891Q1389 883 1375 876Q1362 868 1332 862Q1303 856 1287 838Q1272 820 1280 800Q1288 781 1307 767Q1326 753 1349 746Q1371 738 1389 729Q1407 720 1428 718Q1450 715 1468 726Q1486 737 1504 741Q1522 746 1541 753Q1559 760 1563 776Q1566 792 1574 806Z M1599 803Q1608 820 1621 843Q1635 865 1630 890Q1626 916 1602 934Q1578 952 1540 947Q1503 943 1477 931Q1450 919 1429 917Q1409 915 1393 905Q1377 895 1360 887Q1344 878 1309 870Q1274 863 1255 841Q1236 820 1246 796Q1256 773 1279 756Q1302 739 1328 731Q1355 722 1377 711Q1398 700 1424 697Q1450 694 1472 707Q1493 720 1515 726Q1536 731 1559 740Q1581 749 1585 767Q1590 786 1599 803Z M143 857Q144 860 147 864Q150 867 151 872Q152 877 146 879Q141 881 135 881Q129 881 124 880Q120 879 116 878Q113 877 109 876Q105 875 103 873Q100 871 98 868Q96 866 93 863Q90 860 91 857Q92 853 95 851Q98 848 100 844Q101 841 105 838Q109 835 115 836Q120 836 124 838Q128 841 130 844Q132 847 135 849Q137 851 139 853Q142 855 143 857Z M166 855Q169 860 174 867Q180 875 182 885Q183 894 172 899Q162 903 150 902Q138 901 129 899Q120 898 113 895Q106 893 98 892Q91 890 86 886Q81 881 76 877Q72 872 66 866Q59 860 61 853Q63 846 70 841Q76 836 79 829Q83 822 91 816Q99 811 109 811Q120 812 128 816Q137 821 141 828Q145 834 149 838Q153 842 159 845Q164 849 166 855Z M190 852Q193 860 201 871Q210 882 213 897Q215 912 199 918Q182 924 165 923Q147 922 133 919Q120 916 109 913Q98 910 87 907Q76 905 69 899Q61 892 55 885Q48 877 39 869Q29 860 32 850Q35 839 44 832Q54 824 59 813Q64 802 76 794Q88 786 104 787Q120 788 133 795Q145 802 151 812Q157 822 164 827Q170 833 178 838Q187 844 190 852Z M213 849Q217 860 229 875Q240 889 243 909Q246 929 225 937Q203 946 179 944Q156 943 138 939Q120 935 106 931Q91 926 77 923Q62 920 51 912Q41 903 33 893Q25 883 11 872Q-2 860 2 846Q6 832 19 822Q32 812 39 798Q46 783 61 772Q77 761 99 762Q120 763 137 773Q154 782 162 796Q169 809 178 816Q187 824 198 831Q209 838 213 849Z M236 846Q241 860 256 878Q270 897 274 921Q278 946 251 957Q224 967 194 965Q165 963 142 959Q120 954 102 948Q84 943 66 939Q47 935 34 924Q21 914 11 901Q1 889 -16 875Q-32 860 -27 843Q-22 825 -6 813Q10 800 19 782Q27 764 47 750Q67 737 93 738Q120 739 141 751Q162 763 172 779Q182 796 193 805Q204 814 217 824Q231 833 236 846Z M630 117Q633 120 633 124Q633 128 631 132Q628 135 624 138Q619 140 613 138Q607 137 604 135Q600 133 597 134Q593 136 589 136Q584 136 581 134Q577 133 573 130Q570 127 569 124Q568 120 569 116Q570 113 573 110Q576 107 580 105Q585 104 588 102Q591 100 596 99Q600 98 604 101Q607 104 610 106Q612 108 616 108Q620 109 623 111Q627 113 630 117Z M660 113Q666 120 666 128Q667 136 661 143Q656 151 647 155Q639 160 627 157Q615 154 607 150Q600 146 593 148Q586 151 577 152Q568 153 561 149Q554 145 547 140Q540 135 538 127Q535 120 537 113Q539 105 545 99Q551 93 560 91Q569 88 576 84Q583 80 591 78Q600 76 607 81Q614 87 619 91Q624 95 632 97Q640 98 647 103Q654 107 660 113Z M690 110Q699 120 700 132Q700 144 692 155Q684 166 671 173Q658 180 640 175Q622 171 611 165Q600 158 590 163Q580 167 566 168Q553 169 542 163Q531 158 520 150Q510 142 506 131Q503 120 506 109Q509 98 518 89Q527 80 541 76Q554 72 564 66Q574 59 587 56Q600 53 611 62Q621 71 629 77Q636 83 648 85Q659 88 670 94Q681 100 690 110Z M720 107Q732 120 733 136Q734 153 723 167Q712 181 695 190Q677 200 653 194Q629 188 615 179Q600 171 586 177Q573 183 555 184Q537 185 522 178Q507 170 494 160Q480 149 475 135Q471 120 474 105Q478 90 490 79Q503 67 521 62Q539 57 552 48Q565 39 583 35Q600 31 614 43Q628 55 638 63Q648 70 664 74Q679 77 693 85Q708 94 720 107Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div>
+<svg class="ridges" aria-hidden="true" viewBox="0 0 1600 300" preserveAspectRatio="none"><path d="M0 300L0 216L12 217L25 216L38 216L50 217L62 218L75 221L88 223L100 223L112 221L125 220L138 220L150 219L162 217L175 214L188 213L200 211L212 207L225 204L238 197L250 193L262 192L275 189L288 186L300 184L312 186L325 186L338 186L350 188L362 190L375 192L388 195L400 200L412 204L425 209L438 213L450 216L462 216L475 219L488 221L500 221L512 224L525 224L538 224L550 225L562 227L575 228L588 230L600 231L612 230L625 229L638 227L650 226L662 226L675 225L688 225L700 222L712 222L725 223L738 224L750 224L762 223L775 223L788 222L800 223L812 222L825 221L838 222L850 223L862 221L875 218L888 217L900 215L912 212L925 210L938 208L950 207L962 205L975 203L988 202L1000 202L1012 199L1025 196L1038 195L1050 194L1062 190L1075 187L1088 185L1100 182L1112 180L1125 178L1138 173L1150 172L1162 170L1175 169L1188 169L1200 170L1212 171L1225 170L1238 173L1250 175L1262 178L1275 182L1288 188L1300 192L1312 194L1325 196L1338 198L1350 200L1362 203L1375 204L1388 206L1400 209L1412 209L1425 210L1438 208L1450 207L1462 208L1475 207L1488 208L1500 210L1512 209L1525 210L1538 211L1550 210L1562 211L1575 210L1588 209L1600 209L1600 300Z" fill="currentColor" opacity=".10"/><path d="M0 300L0 231L12 228L25 225L38 226L50 223L62 221L75 217L88 214L100 210L112 207L125 206L138 207L150 205L162 202L175 201L188 197L200 195L212 190L225 188L238 187L250 185L262 185L275 183L288 183L300 184L312 181L325 181L338 183L350 183L362 182L375 183L388 184L400 187L412 189L425 193L438 196L450 196L462 195L475 195L488 194L500 188L512 183L525 174L538 163L550 151L562 141L575 133L588 124L600 117L612 113L625 116L638 118L650 123L662 131L675 140L688 148L700 153L712 158L725 156L738 153L750 142L762 131L775 116L788 98L800 84L812 76L825 78L838 87L850 100L862 116L875 130L888 141L900 151L912 157L925 159L938 156L950 150L962 141L975 130L988 123L1000 119L1012 116L1025 118L1038 122L1050 128L1062 138L1075 149L1088 160L1100 167L1112 174L1125 183L1138 189L1150 192L1162 193L1175 193L1188 192L1200 192L1212 194L1225 192L1238 188L1250 185L1262 177L1275 171L1288 166L1300 161L1312 154L1325 150L1338 144L1350 136L1362 134L1375 133L1388 137L1400 139L1412 142L1425 149L1438 157L1450 165L1462 177L1475 188L1488 194L1500 203L1512 206L1525 212L1538 215L1550 221L1562 223L1575 225L1588 226L1600 226L1600 300Z" fill="currentColor" opacity=".16"/><path d="M0 300L0 263L12 262L25 261L38 261L50 260L62 259L75 258L88 256L100 254L112 253L125 252L138 251L150 251L162 251L175 250L188 250L200 251L212 251L225 252L238 252L250 252L262 253L275 255L288 257L300 258L312 259L325 259L338 260L350 260L362 262L375 263L388 263L400 263L412 265L425 266L438 267L450 267L462 268L475 269L488 270L500 272L512 273L525 273L538 274L550 274L562 274L575 274L588 274L600 275L612 276L625 277L638 277L650 277L662 278L675 279L688 280L700 281L712 282L725 283L738 285L750 286L762 287L775 288L788 289L800 289L812 290L825 291L838 292L850 292L862 292L875 293L888 294L900 293L912 293L925 294L938 294L950 294L962 295L975 296L988 296L1000 296L1012 296L1025 296L1038 294L1050 294L1062 293L1075 293L1088 292L1100 292L1112 291L1125 290L1138 290L1150 290L1162 289L1175 288L1188 287L1200 286L1212 285L1225 283L1238 281L1250 280L1262 278L1275 275L1288 273L1300 271L1312 269L1325 268L1338 266L1350 263L1362 261L1375 259L1388 258L1400 257L1412 257L1425 257L1438 257L1450 258L1462 258L1475 259L1488 260L1500 260L1512 261L1525 261L1538 262L1550 263L1562 264L1575 265L1588 265L1600 265L1600 300Z" fill="currentColor" opacity=".22"/></svg>
+<main class="wrap">
+  <div class="top">
+    <h1>Red Mountain Pass snow tracker, 2026–27</h1>
+    <p class="sub">Daily snow, temperature and wind around Red Mountain Pass, Colorado, from the Red Mountain Pass SNOTEL site (3,371 m / 11,060 ft), the Senator Beck Study Plot (3,722 m / 12,210 ft) and the Putney ridge-top wind station (3,757 m / 12,325 ft), with CAIC danger ratings and reported avalanches. Updated every morning. <span id="asof"></span></p>
+    <p class="elev"><b>Not an avalanche forecast.</b> These are readings from a few points in the area. For avalanche conditions, read the <a href="https://avalanche.state.co.us/">Colorado Avalanche Information Center forecast</a>.</p>
+  </div>
+  <div class="unitbar"><span>Units</span><div class="seg" id="units" role="group" aria-label="Units"><button type="button" data-units="metric" aria-pressed="true">Metric</button><button type="button" data-units="us" aria-pressed="false">English</button></div></div>
+  <div class="kpis">
+    <div class="kpi"><span>Red Mountain Pass snow depth now</span><div class="big" id="k-dep">–</div></div>
+    <div class="kpi"><span>Estimated new snow since Oct 1</span><div class="big" id="k-new">–</div></div>
+    <div class="kpi"><span>Putney wind, latest day</span><div class="big" id="k-wind">–</div></div>
+  </div>
+
+  <section class="card" id="snow">
+    <h2>Red Mountain Pass (<span class="u" data-m="3,371 m" data-us="11,060 ft">3,371 m</span>) and Senator Beck (<span class="u" data-m="3,722 m" data-us="12,210 ft">3,722 m</span>): snow and precipitation</h2>
+    <div class="legst" style="border-left-color:var(--teal)">
+      <div class="legname">Red Mountain Pass SNOTEL <span class="u" data-m="(3,371 m)" data-us="(11,060 ft)">(3,371 m)</span></div>
+      <div class="leg">
+        <span><i class="sw" style="background:var(--teal)"></i><span>Estimated new snow (<span class="u" data-k="snow">cm</span>)</span></span>
+        <span><span class="u" data-m="Snow depth (cm), coloured by faceting index:" data-us="Snow depth (in), coloured by faceting index:">Snow depth (cm), coloured by faceting index:</span></span>
+        <span><i class="sw" style="background:var(--green)"></i>under 1</span><span><i class="sw" style="background:var(--fac1)"></i>1–1.5</span><span><i class="sw" style="background:var(--orange)"></i>1.5–2</span><span><i class="sw" style="background:var(--red)"></i>2+</span>
+        <span><i class="ln" style="border-top-style:dotted;border-width:3px;border-color:var(--orange)"></i><span>Precipitation (<span class="u" data-k="water">mm</span>, right axis)</span></span>
+        <span><i class="ln" style="border-width:3px;border-color:var(--blue)"></i><span>Snow water equivalent gained (<span class="u" data-k="water">mm</span>, right axis)</span></span>
+      </div>
+    </div>
+    <div class="legst" style="border-left-color:var(--violet)">
+      <div class="legname" style="color:var(--violet)">Senator Beck Study Plot <span class="u" data-m="(3,722 m)" data-us="(12,210 ft)">(3,722 m)</span>: everything in purple</div>
+      <div class="leg">
+        <span><i class="sw" style="background:var(--violet)"></i><span>Estimated new snow (right-hand bar each day)</span></span>
+        <span><i class="ln" style="border-width:2px;border-color:var(--violet)"></i><span>Snow depth</span></span>
+        <span><i class="ln" style="border-top-style:dotted;border-width:3px;border-color:var(--violet)"></i><span>Snow water equivalent gained (right axis; no precipitation gauge)</span></span>
+      </div>
+    </div>
+    <div class="leg">
+      <span><span style="color:var(--red)">▼</span><span>Avalanche(s) reported (<span style="color:var(--green)">▼</span> loose only). Above each cluster: the number of avalanches reported and a rose of their aspect and elevation</span></span>
+    </div>
+    <div class="fig" id="f-snow" style="min-height:380px"></div>
+    <p class="note"><a href="#about-snow">How to read this chart</a></p>
+  </section>
+
+
+  <section class="card" id="wind">
+    <h2>Ridge-top wind</h2>
+    <div class="seg" role="group" aria-label="Wind station" id="wstn">
+      <button type="button" data-s="put" aria-pressed="true">Putney (<span class="u" data-m="3,757 m" data-us="12,325 ft">3,757 m</span>)</button>
+      <button type="button" data-s="egl" aria-pressed="false">Eagle (<span class="u" data-m="3,917 m" data-us="12,852 ft">3,917 m</span>)</button>
+      <button type="button" data-s="kdl" aria-pressed="false">Kendall Mountain (<span class="u" data-m="3,982 m" data-us="13,065 ft">3,982 m</span>)</button>
+    </div>
+    <div class="leg">
+      <span><i class="ln" style="border-top-style:dashed;border-color:var(--gold)"></i><span>Daily average (<span class="u" data-k="wind">km/h</span>)</span></span>
+      <span><i class="ln" style="border-color:var(--gold);opacity:.5;width:10px;border-top-width:1.5px"></i><i class="sw" style="background:var(--gold);opacity:.55;transform:rotate(45deg);width:8px;height:8px;margin-left:-14px"></i><span>Peak gust (<span class="u" data-k="wind">km/h</span>)</span></span>
+      <span><i class="ln" style="border-top-style:dashed;border-color:var(--red)"></i><span class="u" data-m="24 km/h" data-us="15 mph">24 km/h</span></span>
+      <span>↑ Direction the wind blew toward</span>
+    </div>
+    <div class="fig" id="f-wind" style="min-height:220px"></div>
+    <p class="note">Pick a station above. Putney is on the ridge east of Red Mountain Pass, Eagle is west of the pass, and Kendall Mountain is above Silverton. Arrows are a speed-weighted average of the hourly wind directions. Days with fewer than 12 hourly readings are left blank; Eagle and Kendall Mountain have gaps when the stations are down (both stopped reporting around December 10–11, 2026).</p>
+  </section>
+
+  <section class="card" id="temp">
+    <h2>Red Mountain Pass: temperature and freezing level</h2>
+    <div class="leg">
+      <span><i class="ln" style="border-color:var(--violet)"></i><span>Daily average (<span class="u" data-k="temp">°C</span>)</span></span>
+      <span><i class="sw" style="background:var(--violet);opacity:.3"></i>Low to high</span>
+      <span><i class="ln" style="border-width:3px;border-color:var(--blue)"></i><span>Estimated freezing level (<span class="u" data-k="elev">m</span>, right axis)</span></span>
+    </div>
+    <div class="fig" id="f-temp" style="min-height:240px"></div>
+    <p class="note"><span class="u" data-m="Freezing level = 3,371 m + Red Mountain Pass's daily average temperature × 200 m (a lapse rate of 1 °C per 200 m). It's an estimate from one station's daily average, not a measurement; days when it falls below sea level are drawn at 0 m." data-us="Freezing level = 11,060 ft + Red Mountain Pass's daily average temperature above or below 32 °F × 364 ft (a lapse rate of about 1 °F per 364 ft, the same as 1 °C per 200 m). It's an estimate from one station's daily average, not a measurement; days when it falls below sea level are drawn at 0 ft.">Freezing level = 3,371 m + Red Mountain Pass's daily average temperature × 200 m (a lapse rate of 1 °C per 200 m). It's an estimate from one station's daily average, not a measurement; days when it falls below sea level are drawn at 0 m.</span></p>
+  </section>
+
+  <section class="card" id="danger">
+    <h2>Avalanche danger by elevation (CAIC forecast)</h2>
+    <div class="leg">
+      <span><i class="sw dg" style="background:#50b848"></i>Low</span>
+      <span><i class="sw dg" style="background:#fff200"></i>Moderate</span>
+      <span><i class="sw dg" style="background:#f7941e"></i>Considerable</span>
+      <span><i class="sw dg" style="background:#ed1c24"></i>High</span>
+      <span><i class="sw dg" style="background:#000"></i>Extreme</span>
+      <span><i class="sw dg" style="background:#c0c0c0"></i>No rating / normal caution</span>
+    </div>
+    <div class="dgnow" id="dg-now" hidden></div>
+    <div class="fig" id="f-danger" style="min-height:150px"></div>
+    <p class="note">Each day has three squares: above treeline (top), near treeline (middle) and below treeline (bottom), from the Colorado Avalanche Information Center forecast for the zone that holds Red Mountain Pass. CAIC rates one danger per elevation band, for all aspects; read the forecast for which slopes hold the problems. Gray is no rating. CAIC issues each forecast around 4:30 pm the day before; the box above the chart shows the latest forecast as soon as it's out, and its squares join the chart the morning after, alongside that day's snow and weather. Past days show the forecast that was in force on the afternoon of that day; days with no squares had no CAIC forecast (early season). <a href="https://avalanche.state.co.us/">Today's forecast</a>.</p>
+  </section>
+
+  <section class="card" id="avalanches">
+    <h2>Reported avalanches, Red Mountain Pass area</h2>
+    <p class="note" style="margin-top:0">From the Colorado Avalanche Information Center's avalanche observations, for a box around Red Mountain Pass, from Ironton Park in the north to Silverton in the south, including the US 550 corridor, Senator Beck Basin and the peaks on either side (about 37.80–37.98° N, 107.60–107.80° W). This season's are updated daily and also marked with a ▼ on the snow chart above; past seasons go back to 2008–09. Pick one or more seasons below; the rose, table and map at the bottom of the page show the avalanches you pick.</p>
+    <div class="seg" id="avperiod" role="group" aria-label="Time period"><button type="button" data-p="7" aria-pressed="false">Last 7 days</button><button type="button" data-p="14" aria-pressed="false">Last 14 days</button><button type="button" data-p="cur" aria-pressed="true">This season</button><button type="button" data-p="all" aria-pressed="false">All seasons</button></div>
+    <div class="chips" id="avseasons" role="group" aria-label="Seasons"></div>
+    <div class="avgrid">
+      <div class="rosebox"><div id="rose"></div><div class="leg roseleg" id="roseleg"></div><p class="rosenote" id="rosenote"></p></div>
+      <div class="tablewrap"><table class="avtable" id="avtable"><thead><tr><th>Date</th><th>Location</th><th>Aspect</th><th>Elevation</th><th>Trigger</th><th>Type / problem</th><th>Size</th><th>Depth / width</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <p class="note">The rose counts avalanches by the slope's aspect (direction it faces) and the elevation band the observer reported to CAIC: outer ring below treeline, middle ring near treeline, centre above treeline. Cells are coloured by avalanche type (hard slab red, soft slab orange, wet slab purple, slab or other with no type given brown, wet loose green, dry loose light green, cornice fall grey); a cell with more than one type is split in proportion, and darker cells hold more avalanches. Avalanches reported without an aspect or elevation band are left out of the rose and counted as excluded. Size is the CAIC relative size (R1–R5, against the path) and destructive size (D1–D5). With metric units, depths, widths and elevations are converted from the feet and inches CAIC records. Reports come from forecasters, ski patrols, highway crews and the public; US 550 over Red Mountain Pass is a highway avalanche-control area, so many reports along the road are control work.</p>
+  </section>
+
+  <section class="card" id="about-snow">
+    <h2>About the snow and precipitation chart</h2>
+    <p class="note">SNOTEL sites don't measure new snowfall directly. "Estimated new snow" is the day's rise in snow depth, so it undercounts when new snow settles the same day and shows nothing on days when settling outweighs snowfall. Precipitation comes from the gauge, which catches rain and snow alike; snow water equivalent gained is the day's rise in water stored in the snowpack. When precipitation is high but the snowpack gains little or nothing, the day was mostly rain (or the snow melted). The snow pillow and the precipitation gauge both drift with temperature: in a cold snap the snowpack can bridge over the pillow and read low, then read higher again as it warms, and the gauge's reading rises and falls through the day. So small gains on a day when the snow depth didn't rise are not counted as snow water gained or precipitation: a day's water counts only if the snow depth rose that day or the gauge caught 5 mm (0.2 in) or more. Hover over a day to see the raw readings. Above the chart, each red number and small rose summarises a cluster of reported avalanches (days close together are grouped): the number is how many were reported, and the rose shows their aspect and elevation the same way as the large rose below, with N at the top and the outer ring below treeline. Hover over a rose for its dates and counts. The snow depth line and the area under it are coloured by a faceting index worked out at each day's coldest snow surface. The temperature gradient needed for faceting depends on how cold the snow is: about 1 °C per 10 cm when the snowpack is near 0 °C, 2 °C per 10 cm at −5 °C and 3 °C per 10 cm at −10 °C (rising by 1 °C per 10 cm for every 5 °C colder). For the snow surface the page uses the day's lowest snow surface temperature at the Senator Beck Study Plot (USGS station USSBK), worked out from the longwave radiation the snow gives off. On clear nights the snow surface is often 5–10 °C colder than the air. If there is no surface reading it uses the day's lowest dew point at Senator Beck, which usually lands between the air temperature and the real surface (but can be much colder than the surface in very dry air), and as a last resort the SNOTEL air low. Hover over a day to see which was used. The ground is taken at 0 °C; the page works out the gradient through the snowpack and divides it by the critical gradient for the mean snowpack temperature (halfway between 0 °C and the surface). An index of 1 is the threshold; higher means faster facet growth. Green is under 1 (rounding more likely), yellow 1–1.5, orange 1.5–2 and red 2 or more. The coldest surface usually comes at night, so this shows each day's strongest gradient, not how long it lasted. It is a bulk estimate for the whole snowpack: it ignores snow density, layering and crusts, and the strongest gradients are usually in the top few centimetres, so near-surface faceting can be stronger than shown. Treat it as a guide to when conditions favour faceting, not a measurement. The teal label over a group of new-snow bars is that storm's total new snow (days of new snow in a row, allowing one day's lull), shown for storms of 2.5 cm (1 in) or more; on narrow screens only storms of 10 cm (4 in) or more are labelled. The precipitation and snow water axis stops at 50 mm (2 in); a day above that is drawn at the top with its value printed beside it.</p>
+  </section>
+
+  <section class="card" id="avmap-card">
+    <h2>Map of reported avalanches</h2>
+    <div class="leg" id="avmap-leg"></div>
+    <div id="avmap" role="region" aria-label="Map of reported avalanches around Red Mountain Pass"></div>
+    <p class="note" id="avmap-note">Each dot is where the observer placed the avalanche on the map when submitting the report to CAIC, so its accuracy depends on how carefully the pin was placed. Dots are coloured by avalanche type, as in the rose above; the most recent week's avalanches are drawn larger and past seasons' a little smaller. The map shows the seasons picked above the rose. Click a dot for details and a link to the full CAIC report. Places near roads and popular tours are seen and reported far more often, so few or no reports doesn't mean a slope doesn't slide. Use the layer button (top right) to switch between the topo map and aerial imagery.</p>
+  </section>
+
+  <footer class="credits">
+    <p><b>Data credits.</b> Red Mountain Pass: <a href="https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=713">USDA NRCS SNOTEL site Red Mountain Pass (713)</a>, 11,060 ft. Snow depth, snow water equivalent, daily precipitation, temperature and density are NRCS daily values, converted to metric. Precipitation and temperature days run midnight to midnight Pacific Standard Time, as NRCS reports them. The faceting colours, storm totals, temperature chart and summary numbers use Red Mountain Pass.</p>
+    <p>Senator Beck Study Plot: USGS station USSBK (12,210 ft, about 1.5 km northwest of Red Mountain Pass), from the <a href="https://avalanche.state.co.us/weather/weather-stations/USSBK">Colorado Avalanche Information Center weather station network</a>. Snow depth and snow water equivalent are the last hourly readings of each Mountain Time day; new snow and snow water gained follow the same rules as Red Mountain Pass, and there is no precipitation gauge. Snow surface temperature comes from its outgoing longwave radiation (emissivity 0.99); dew point from USSBK or the Center for Snow and Avalanche Studies station at the same plot (CASBK); daily lows over Mountain Time days.</p>
+    <p>Wind: CAIC ridge-top stations Putney (CAPTY), Eagle (CAEGE) and Kendall Mountain (CAKDL), from the <a href="https://avalanche.state.co.us/weather/weather-stations">CAIC weather station network</a>. Daily values are computed from hourly readings over Mountain Time days.</p>
+    <p>Avalanches and danger: <a href="https://avalanche.state.co.us/">Colorado Avalanche Information Center</a> avalanche observations and backcountry forecasts. Reports come from forecasters, ski patrols, highway crews and the public; follow the links for full details, photos and comments.</p>
+
+    <p>Map: <a href="https://leafletjs.com/">Leaflet</a>; base maps from the <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS National Map</a> (topo and imagery).</p>
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const parse=d3.utcParse('%Y-%m-%d'),fDay=d3.utcFormat('%b %-d'),fLong=d3.utcFormat('%a %b %-d, %Y');
+const PTS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fx=(v,d,u)=>v==null?'–':(d?v.toFixed(d):String(Math.round(v)))+' '+u;
+const GB_ELEV=3371;
+var rows=[];let raw=[],U='metric',WS='put';
+const WNAME={put:'Putney',egl:'Eagle',kdl:'Kendall Mountain'};
+try{const q=new URLSearchParams(location.search).get('units');const sv=localStorage.getItem('redmtn-units');U=(q==='us'||q==='metric')?q:(sv==='us'?'us':'metric');}catch(e){}
+const UN={metric:{snow:'cm',water:'mm',temp:'°C',wind:'km/h',elev:'m',wd:1},us:{snow:'in',water:'in',temp:'°F',wind:'mph',elev:'ft',wd:2}};
+const u=k=>UN[U][k];
+const cv={snow:v=>v==null?null:U==='us'?v/2.54:v,water:v=>v==null?null:U==='us'?v/25.4:v,temp:v=>v==null?null:U==='us'?v*9/5+32:v,
+  wind:v=>v==null?null:U==='us'?v/1.609344:v,elev:v=>v==null?null:U==='us'?v*3.28084:v};
+
+function frame(id,h,label,mr=46,mt=10){
+  const el=document.getElementById(id);el.replaceChildren();
+  const W=Math.max(280,el.clientWidth),m={l:46,r:mr,t:mt,b:26};
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',h).attr('viewBox',`0 0 ${W} ${h}`).attr('role','img').attr('aria-label',label);
+  const tip=d3.select(el).append('div').attr('class','tip');
+  return {el,svg,tip,W,m,iw:W-m.l-m.r,ih:h-m.t-m.b,g:svg.append('g').attr('transform',`translate(${m.l},${m.t})`)};
+}
+const xs=f=>d3.scaleBand(rows.map(r=>r.date),[0,f.iw]).paddingInner(.15).paddingOuter(.1);
+function xaxis(f,x){
+  // faint vertical line every 2 days (behind the data) so days line up across charts
+  const dd=x.domain().filter((k,i)=>i%2===0);
+  f.g.insert('g',':first-child').attr('class','vgr').selectAll('line').data(dd).join('line')
+    .attr('x1',k=>x(k)+x.bandwidth()/2).attr('x2',k=>x(k)+x.bandwidth()/2).attr('y1',0).attr('y2',f.ih)
+    .attr('stroke',css('--mute')).attr('stroke-opacity',.22).attr('stroke-width',1);
+  const s=x.step(),days=s*5>=48?[1,5,10,15,20,25]:(s*10>=48?[1,10,20]:[1,15]),lab=k=>days.includes(+k.slice(8));
+  const g=f.g.append('g').attr('class','ax xax').attr('transform',`translate(0,${f.ih})`)
+    .call(d3.axisBottom(x).tickSizeOuter(0).tickSize(5).tickFormat(k=>lab(k)?fDay(parse(k)):''));
+  g.selectAll('.tick').filter(lab).select('line').attr('y2',9).style('stroke-opacity',1);
+}
+function yaxis(f,y,right,title){
+  f.g.append('g').attr('class','ax').attr('transform',right?`translate(${f.iw},0)`:null).call((right?d3.axisRight(y):d3.axisLeft(y)).ticks(5).tickSizeOuter(0));
+  return f.g.append('text').attr('text-anchor','middle').attr('transform',`translate(${right?f.iw+f.m.r-8:-36},${f.ih/2}) rotate(-90)`).text(title);
+}
+const grid=(f,y)=>f.g.append('g').attr('class','gr').call(d3.axisLeft(y).ticks(5).tickSize(-f.iw).tickFormat('')).call(g=>g.select('.domain').remove());
+function hover(f,x,lines){
+  const st=x.step();
+  f.g.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x',r=>x(r.date)-st*x.paddingInner()/2).attr('width',st).attr('height',f.ih).attr('fill','transparent')
+    .on('pointerenter',(e,r)=>{
+      f.tip.style('display','block').selectAll('div').data([fLong(parse(r.date)),...lines(r)]).join('div').text(d=>d).style('font-weight',(d,i)=>i?400:600);
+      const px=f.m.l+x(r.date)+x.bandwidth()/2,tw=f.tip.node().offsetWidth;let left=px+12;if(left+tw>f.W)left=px-12-tw;
+      f.tip.style('left',Math.max(0,left)+'px').style('top',f.m.t+'px');
+    }).on('pointerleave',()=>f.tip.style('display','none'));
+}
+function drawSnow(){
+  const f=frame('f-snow',380,'Red Mountain Pass and Senator Beck daily estimated new snow and snow depth in cm, with daily precipitation and snow water equivalent gained in mm on the right axis, and markers and small aspect/elevation roses for each cluster of reported avalanches',46,90),x=xs(f),teal=css('--teal'),slate=css('--slate'),orange=css('--orange'),blue=css('--blue'),violet=css('--violet');
+  const y=d3.scaleLinear([0,Math.max(cv.snow(10),d3.max(rows,r=>Math.max(r.ns||0,r.dep||0,r.gdep||0,r.gns||0)))*1.08],[f.ih,0]).nice();
+  const W2=U==='us'?2:50,y2=d3.scaleLinear([0,W2],[f.ih,0]).clamp(true); // capped at 2 in / 50 mm; bigger days sit at the top with their value
+  grid(f,y);yaxis(f,y,false,`Snow (${u('snow')})`);{const wt=yaxis(f,y2,true,'');wt.append('tspan').style('fill',orange).text('Precip');wt.append('tspan').text(' / ');wt.append('tspan').style('fill',blue).text('SWE');wt.append('tspan').text(` (${u('water')})`);}
+  const cx=r=>x(r.date)+x.bandwidth()/2,def=r=>r.dep!=null,hasG=rows.some(r=>r.gdep!=null),bw=x.bandwidth()*(hasG?.45:.7),bo=x.bandwidth()*(hasG?.05:.15);
+  // snow depth coloured day by day by the faceting index (see facIndex)
+  const stp=x.step(),gid='fg'+Math.random().toString(36).slice(2,8);
+  const lg=f.svg.append('defs').append('linearGradient').attr('id',gid).attr('gradientUnits','userSpaceOnUse').attr('x1',0).attr('x2',f.iw).attr('y1',0).attr('y2',0);
+  rows.forEach(r=>{const c=facCol(r.fi)||slate,a=Math.max(0,(cx(r)-stp/2)/f.iw),b=Math.min(1,(cx(r)+stp/2)/f.iw);lg.append('stop').attr('offset',a).attr('stop-color',c);lg.append('stop').attr('offset',b).attr('stop-color',c);});
+  const depArea=d3.area().defined(def).x(cx).y0(f.ih).y1(r=>y(r.dep)),depLine=d3.line().defined(def).x(cx).y(r=>y(r.dep));
+  f.g.append('path').datum(rows).attr('fill',`url(#${gid})`).attr('fill-opacity',.24).attr('d',depArea);
+  f.g.append('g').selectAll('rect').data(rows.filter(r=>r.ns>0)).join('rect').attr('x',r=>x(r.date)+bo).attr('width',bw).attr('y',r=>y(r.ns)).attr('height',r=>f.ih-y(r.ns)).attr('rx',1.5).attr('fill',teal);
+  // Senator Beck new snow: right half of each day
+  f.g.append('g').selectAll('rect').data(rows.filter(r=>r.gns>0)).join('rect').attr('x',r=>x(r.date)+x.bandwidth()*.5).attr('width',bw).attr('y',r=>y(r.gns)).attr('height',r=>f.ih-y(r.gns)).attr('rx',1.5).attr('fill',violet).attr('fill-opacity',.85);
+  // storm totals: days of new snow in a row (a one-day lull allowed) summed and labelled above the storm's tallest bar
+  const storms=[];let cur=null,gap=0;
+  rows.forEach(r=>{if(r.ns>0){if(cur&&gap<=1)cur.push(r);else{cur=[r];storms.push(cur);}gap=0;}else gap++;});
+  const minTot=cv.snow(f.iw<500?10:2.5),pnl=css('--panel');
+  const pills=storms.map(d=>({d,t:d3.sum(d,r=>r.ns),top:d3.max(d,r=>r.ns)})).filter(o=>o.t>=minTot);
+  let prev=null;
+  for(const o of pills){o.lab=Math.round(o.t)+' '+u('snow');o.w=o.lab.length*6.6+12;o.x=(cx(o.d[0])+cx(o.d[o.d.length-1]))/2;o.y=Math.max(10,y(o.top)-14);
+    if(prev&&o.x-o.w/2<prev.x+prev.w/2+3&&Math.abs(o.y-prev.y)<18)o.y=prev.y-19;prev=o;}
+  const pillG=f.g.append('g'),pg=pillG.selectAll('g').data(pills).join('g').attr('transform',o=>`translate(${o.x},${o.y})`);
+  pg.append('rect').attr('x',o=>-o.w/2).attr('y',-9).attr('width',o=>o.w).attr('height',18).attr('rx',9).attr('fill',teal).attr('stroke',pnl).attr('stroke-width',1.5);
+  pg.append('text').attr('text-anchor','middle').attr('dy','0.35em').style('fill','#fff').style('font-size','11.5px').style('font-weight',700).text(o=>o.lab);
+  pg.append('title').text(o=>`New snow ${fDay(parse(o.d[0].date))}${o.d.length>1?'–'+fDay(parse(o.d[o.d.length-1].date)):''}: ${Math.round(o.t)} ${u('snow')}`);
+  f.g.append('path').datum(rows).attr('fill','none').attr('stroke',violet).attr('stroke-width',2).attr('stroke-linejoin','round').attr('d',d3.line().defined(r=>r.gdep!=null).x(cx).y(r=>y(r.gdep)));
+  f.g.append('path').datum(rows).attr('fill','none').attr('stroke',`url(#${gid})`).attr('stroke-width',2.6).attr('stroke-linejoin','round').attr('d',depLine);
+  { // station names at the end of each snow depth line
+    const lastL=[...rows].reverse().find(r=>r.dep!=null),lastG=[...rows].reverse().find(r=>r.gdep!=null);
+    const labs=[];if(lastL)labs.push({t:'Red Mountain Pass',y:y(lastL.dep),c:css('--ink')});if(lastG)labs.push({t:'Senator Beck',y:y(lastG.gdep),c:violet});
+    labs.sort((a,b)=>a.y-b.y);if(labs.length===2){const gap=13-(labs[1].y-labs[0].y);if(gap>0){labs[0].y-=gap/2;labs[1].y+=gap/2;}}
+    labs.forEach((l,i)=>{l.y+=(labs.length===2&&i===0)?-8:labs.length===2?14:-8;});
+    f.g.append('g').selectAll('text').data(labs).join('text').attr('x',f.iw-4).attr('y',l=>l.y).attr('text-anchor','end').attr('font-size',12).attr('font-weight',600)
+      .attr('fill',l=>l.c).attr('paint-order','stroke').attr('stroke',css('--panel')).attr('stroke-width',3).text(l=>l.t);
+  }
+  f.g.append('path').datum(rows).attr('fill','none').attr('stroke',violet).attr('stroke-width',2).attr('stroke-dasharray','2 3').attr('stroke-linecap','round').attr('d',d3.line().defined(r=>r.gsg!=null).x(cx).y(r=>y2(r.gsg)));
+  f.g.append('g').selectAll('circle').data(rows.filter(r=>r.gsg!=null)).join('circle').attr('cx',cx).attr('cy',r=>y2(r.gsg)).attr('r',2.2).attr('fill',violet);
+  f.g.append('path').datum(rows).attr('fill','none').attr('stroke',orange).attr('stroke-width',2).attr('stroke-dasharray','2 3').attr('stroke-linecap','round').attr('d',d3.line().defined(r=>r.pr!=null).x(cx).y(r=>y2(r.pr)));
+  f.g.append('g').selectAll('circle').data(rows.filter(r=>r.pr!=null)).join('circle').attr('cx',cx).attr('cy',r=>y2(r.pr)).attr('r',2.5).attr('fill',orange);
+  f.g.append('path').datum(rows).attr('fill','none').attr('stroke',blue).attr('stroke-width',2.4).attr('stroke-linejoin','round').attr('d',d3.line().defined(r=>r.sg!=null).x(cx).y(r=>y2(r.sg)));
+  f.g.append('g').selectAll('circle').data(rows.filter(r=>r.sg>0)).join('circle').attr('cx',cx).attr('cy',r=>y2(r.sg)).attr('r',3).attr('fill',blue);
+  const over=rows.flatMap(r=>[['pr',orange],['sg',blue],['gsg',violet]].filter(([k])=>r[k]!=null&&r[k]>W2).map(([k,c])=>({r,k,c})));
+  f.g.append('g').selectAll('text').data(over).join('text').attr('x',o=>cx(o.r)+5).attr('y',(o,i)=>9+12*over.slice(0,i).filter(p=>p.r===o.r).length)
+    .style('fill',o=>o.c).style('font-size','11px').style('font-weight',600).text(o=>'↑ '+o.r[o.k].toFixed(u('wd'))+' '+u('water'));
+  const avc=avDayCount(),avRed=css('--red');
+  const avr=rows.filter(r=>avc[r.date]);
+  f.g.append('g').selectAll('path').data(avr).join('path').attr('d',d3.symbol(d3.symbolTriangle,70)).attr('transform',r=>`translate(${cx(r)},${-2}) rotate(180)`).attr('fill',r=>avs.filter(a=>a.date===r.date).every(isLoose)?css('--green'):avRed);
+  // clusters of avalanche days, each drawn as a small rose above the chart
+  const RR=f.iw<500?10:21,sep=2*RR+4,bwx=x.bandwidth();
+  let cl=[];for(const r of avr){const c=cl[cl.length-1];if(c&&(cx(r)-cx(c.days[c.days.length-1])<3.5*bwx))c.days.push(r);else cl.push({days:[r]});}
+  const mid=c=>(cx(c.days[0])+cx(c.days[c.days.length-1]))/2;
+  for(let again=true;again;){again=false;for(let i=1;i<cl.length;i++)if(mid(cl[i])-mid(cl[i-1])<sep+1){cl[i-1].days.push(...cl[i].days);cl.splice(i,1);again=true;break;}}
+  const rg=f.g.append('g');
+  for(const c of cl){
+    const ds=new Set(c.days.map(r=>r.date)),list=avs.filter(a=>ds.has(a.date)),x0=cx(c.days[0]),x1=cx(c.days[c.days.length-1]),m=(x0+x1)/2;
+    if(x1>x0)rg.append('path').attr('d',`M${x0},-9V-13H${x1}V-9`).attr('fill','none').attr('stroke',avRed).attr('stroke-width',1.2);
+    const g=rg.append('g').attr('transform',`translate(${m},${-17-RR})`);
+    const d0=parse(c.days[0].date),d1=parse(c.days[c.days.length-1].date);
+    const span=fDay(d0)+(x1>x0?'–'+fDay(d1):'');
+    miniRose(g,list,RR,`${span}: ${list.length} avalanche${list.length===1?'':'s'}`);
+    rg.append('text').attr('x',m).attr('y',-29-2*RR).attr('text-anchor','middle').style('fill',avRed).style('font-size','12px').style('font-weight',600).text(list.length);
+  }
+  // caption for the counts, in the empty space before the first cluster
+  if(cl.length){const cap='Number of avalanches reported →',firstX=(cx(cl[0].days[0])+cx(cl[0].days[cl[0].days.length-1]))/2-RR;
+    if(firstX>cap.length*6.2+8)rg.append('text').attr('x',firstX-6).attr('y',-29-2*RR).attr('text-anchor','end').style('fill',avRed).style('font-size','12px').text(cap);}
+  pillG.raise();
+  xaxis(f,x);
+  hover(f,x,r=>[...(avc[r.date]?['▼ Avalanches reported: '+avc[r.date]]:[]),'Red Mountain Pass','  new snow: '+fx(r.ns,0,u('snow')),'  snow depth: '+fx(r.dep,0,u('snow'))+(r.ch==null?'':' ('+(r.ch>0?'+':r.ch<0?'−':'±')+Math.abs(Math.round(r.ch))+' '+u('snow')+')'),...(r.fi==null?[]:['  faceting index: '+r.fi.toFixed(2)+' – '+facName(r.fi),'    snow surface low '+(U==='us'?Math.round(r.tsl*9/5+32)+' °F':r.tsl.toFixed(1)+' °C')+' ('+r.tsrc+')','    gradient '+(U==='us'?(r.tgd*5.49).toFixed(1)+' vs critical '+(r.tcr*5.49).toFixed(1)+' °F per ft':r.tgd.toFixed(1)+' vs critical '+r.tcr.toFixed(1)+' °C per 10 cm')+', snowpack about '+(U==='us'?Math.round(r.tsn*9/5+32)+' °F':r.tsn.toFixed(0)+' °C')]),'  precipitation: '+fx(r.pr,u('wd'),u('water'))+(r.prNoise?' (gauge read '+r.prRaw.toFixed(u('wd'))+' '+u('water')+' with no new snow: not counted)':''),'  snow water equivalent change: '+(r.sc==null?'–':(r.sc>0?'+':r.sc<0?'−':'±')+Math.abs(r.sc).toFixed(u('wd'))+' '+u('water'))+(r.sgNoise?' (snow depth did not rise: not counted as gained)':''),...(r.gdep==null&&r.gswe==null?[]:['Senator Beck (purple)','  new snow: '+fx(r.gns,0,u('snow')),'  snow depth: '+fx(r.gdep,0,u('snow')),'  snow water equivalent change: '+(r.gsc==null?'–':(r.gsc>0?'+':r.gsc<0?'−':'±')+Math.abs(r.gsc).toFixed(u('wd'))+' '+u('water'))])]);
+}
+function drawTemp(){
+  const f=frame('f-temp',240,'Red Mountain Pass daily average temperature with low-to-high range in °C, with estimated freezing level in metres on the right axis',62),x=xs(f),v=css('--violet'),blue=css('--blue');
+  const y=d3.scaleLinear([Math.min(cv.temp(-2),d3.min(rows,r=>r.tmin??999)),Math.max(cv.temp(2),d3.max(rows,r=>r.tmax??-999))],[f.ih,0]).nice();
+  grid(f,y);yaxis(f,y,false,`Temp (${u('temp')})`);
+  const y3=d3.scaleLinear([0,Math.max(cv.elev(4000),d3.max(rows,r=>r.fl??0))*1.03],[f.ih,0]).nice();
+  yaxis(f,y3,true,`Freezing level (${u('elev')})`);
+  f.g.append('line').attr('x2',f.iw).attr('y1',y(cv.temp(0))).attr('y2',y(cv.temp(0))).attr('stroke',css('--mute')).attr('stroke-opacity',.5);
+  const cx=r=>x(r.date)+x.bandwidth()/2;
+  f.g.append('path').datum(rows).attr('fill',v).attr('fill-opacity',.18).attr('d',d3.area().defined(r=>r.tmin!=null&&r.tmax!=null).x(cx).y0(r=>y(r.tmin)).y1(r=>y(r.tmax)));
+  f.g.append('path').datum(rows).attr('fill','none').attr('stroke',v).attr('stroke-width',2).attr('d',d3.line().defined(r=>r.tavg!=null).x(cx).y(r=>y(r.tavg)));
+  f.g.append('path').datum(rows).attr('fill','none').attr('stroke',blue).attr('stroke-width',3).attr('stroke-linejoin','round').attr('d',d3.line().defined(r=>r.fl!=null).x(cx).y(r=>y3(Math.max(0,r.fl))));
+  f.g.append('g').selectAll('circle').data(rows.filter(r=>r.fl!=null)).join('circle').attr('cx',cx).attr('cy',r=>y3(Math.max(0,r.fl))).attr('r',2.5).attr('fill',blue);
+  xaxis(f,x);
+  hover(f,x,r=>['Average: '+fx(r.tavg,1,u('temp'))+' ('+fx(r.tmin,1,'')+'to '+fx(r.tmax,1,u('temp'))+')','Freezing level: '+(r.fl==null?'–':r.fl<=0?'below sea level':'≈'+(Math.round(r.fl/10)*10).toLocaleString()+' '+u('elev'))]);
+}
+function drawWind(){
+  const f=frame('f-wind',220,WNAME[WS]+' daily average wind and peak gust with daily wind direction arrows'),x=xs(f),gold=css('--gold'),ink=css('--ink');
+  const rows=window.rows.map(r=>({...r,w:r['w_'+WS],g:r['g_'+WS],dir:r['dir_'+WS],hrs:r['hrs_'+WS],src:null}));
+  const y=d3.scaleLinear([0,Math.max(cv.wind(30),d3.max(rows,r=>Math.max(r.g||0,r.w||0)))*1.08],[f.ih,0]).nice();
+  grid(f,y);yaxis(f,y,false,`Wind (${u('wind')})`);
+  const cx=r=>x(r.date)+x.bandwidth()/2,red=css('--red');
+  f.g.append('line').attr('x1',0).attr('x2',f.iw).attr('y1',y(cv.wind(24))).attr('y2',y(cv.wind(24))).attr('stroke',red).attr('stroke-width',1.6).attr('stroke-dasharray','6 4');
+  f.g.append('text').attr('x',f.iw+6).attr('y',y(cv.wind(24))).attr('dy','0.35em').style('fill',red).style('font-weight',600).text(Math.round(cv.wind(24)));
+  f.g.append('path').datum(rows).attr('fill','none').attr('stroke',gold).attr('stroke-width',2).attr('stroke-dasharray','7 4').attr('d',d3.line().defined(r=>r.w!=null).x(cx).y(r=>y(r.w)));
+  f.g.append('path').datum(rows).attr('fill','none').attr('stroke',gold).attr('stroke-width',1.2).attr('stroke-opacity',.45).attr('stroke-linejoin','round').attr('d',d3.line().defined(r=>r.g!=null).x(cx).y(r=>y(r.g)));
+  f.g.append('g').selectAll('path').data(rows.filter(r=>r.g!=null)).join('path').attr('d',d3.symbol(d3.symbolDiamond,36)).attr('transform',r=>`translate(${cx(r)},${y(r.g)})`).attr('fill',gold).attr('fill-opacity',.55);
+  const a=f.g.append('g').selectAll('g').data(rows.filter(r=>r.dir!=null&&r.w!=null)).join('g').attr('transform',r=>`translate(${cx(r)},${y(r.w)}) rotate(${(r.dir+180)%360})`);
+  a.append('line').attr('y1',7).attr('y2',-3).attr('stroke',ink).attr('stroke-width',1.6).attr('stroke-linecap','round');
+  a.append('path').attr('d','M0,-8L3.6,-2L-3.6,-2Z').attr('fill',ink);
+  xaxis(f,x);
+  hover(f,x,r=>r.w==null?['No wind data (station gap)']:['Average: '+fx(r.w,1,u('wind'))+(r.dir==null?'':' from '+PTS[Math.round(r.dir/22.5)%16]),'Peak gust: '+fx(r.g,0,u('wind')),(r.src?'Source: '+r.src+', ':'')+fx(r.hrs,0,'hourly readings')]);
+}
+let avs=[],avDays=0,hist=[],selSeasons=null;
+const seasonOf=d=>{const y=+d.slice(0,4),m=+d.slice(5,7);return m>=8?y:y-1;};
+const seasonLab=y=>y+'–'+String(y+1).slice(2);
+const fDayY=d3.utcFormat('%b %-d, %Y');
+const allAv=()=>avs.concat(hist);
+const curSeason=()=>seasonOf((rows.length?rows[rows.length-1].date:new Date().toISOString().slice(0,10)));
+const ASP={north:0,northeast:1,east:2,southeast:3,south:4,southwest:5,west:6,northwest:7};
+const ASPL=['N','NE','E','SE','S','SW','W','NW'];
+const feet=t=>{if(!t)return null;const m=String(t).replace(/,/g,'').match(/([\d.]+)\s*(['"])/);if(!m)return null;return m[2]==='"'?+m[1]/12:+m[1];};
+const band=ft=>ft==null?null:ft<10500?0:ft<11000?1:2; // 0 below, 1 near, 2 above
+const isLoose=a=>/loose/i.test(a.type||'');
+const avDayCount=()=>{const m={};for(const a of avs)m[a.date]=(m[a.date]||0)+1;return m;};
+// avalanche type -> key, label and colour (slabs in reds/oranges, loose in greens)
+const TYPES=[['hs','Hard slab','--red'],['ss','Soft slab','--orange'],['ws','Wet slab','--violet'],['sl','Slab, type not given','--slab'],['wl','Wet loose','--green'],['dl','Dry loose','--dloose'],['cf','Cornice fall','--slate']];
+const tkey=a=>{const t=(a.type||'').toLowerCase();return /cornice/.test(t)?'cf':/hard/.test(t)?'hs':/soft/.test(t)?'ss':/loose/.test(t)?(/wet/.test(t)?'wl':'dl'):/wet/.test(t)?'ws':'sl';};
+const tcol=k=>css(TYPES.find(t=>t[0]===k)[2]);
+const tlab=k=>TYPES.find(t=>t[0]===k)[1];
+function roseCounts(list){
+  const cells=Array.from({length:24},()=>({n:0,t:{}}));let excl=0;
+  for(const a of list){const i=ASP[(a.aspect||'').trim().toLowerCase()],b=a.band!=null?a.band:band(feet(a.elevation));if(i==null||b==null){excl++;continue;}const c=cells[b*8+i];c.n++;const k=tkey(a);c.t[k]=(c.t[k]||0)+1;}
+  return {cells,excl,max:Math.max(1,...cells.map(c=>c.n))};
+}
+const cellText=c=>c.n?TYPES.filter(t=>c.t[t[0]]).map(t=>c.t[t[0]]+' '+t[1].toLowerCase()).join(', '):'0';
+// draw one rose into group g centred at (cx,cy); rings: outer below, middle near, centre above treeline
+function roseCells(g,rc,cx,cy,R,opts){
+  const rad=[0,R*.46,R*.76,R],base=css('--grid'),line=css('--mute');
+  const pt=(r,deg)=>{const t=(deg-90)*Math.PI/180;return [cx+r*Math.cos(t),cy+r*Math.sin(t)];};
+  const lerp=(p,q,f)=>[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f];
+  for(let b=0;b<3;b++)for(let i=0;i<8;i++){
+    const r0=rad[2-b],r1=rad[3-b],a0=i*45-22.5,a1=i*45+22.5,c=rc.cells[b*8+i];
+    const O0=pt(r1,a0),O1=pt(r1,a1),I0=pt(r0,a0),I1=pt(r0,a1);
+    const cg=g.append('g');
+    if(!c.n)cg.append('path').attr('d',`M${I0}L${O0}L${O1}L${I1}Z`).attr('fill',base);
+    else{let f0=0;const op=opts.minOp+(1-opts.minOp)*c.n/rc.max;
+      for(const [k] of TYPES){const m=c.t[k];if(!m)continue;const f1=f0+m/c.n;
+        cg.append('path').attr('d',`M${lerp(I0,I1,f0)}L${lerp(O0,O1,f0)}L${lerp(O0,O1,f1)}L${lerp(I0,I1,f1)}Z`).attr('fill',tcol(k)).attr('fill-opacity',op);f0=f1;}}
+    cg.append('path').attr('d',`M${I0}L${O0}L${O1}L${I1}Z`).attr('fill','none').attr('stroke',line).attr('stroke-width',opts.sw).attr('stroke-opacity',.6);
+    if(opts.titles)cg.append('title').text(`${ASPL[i]}, ${['below','near','above'][b]} treeline: ${cellText(c)}`);
+    if(opts.labels&&c.n){const [x,y]=pt((r0+r1)/2+(r0===0?R*.06:0),i*45);g.append('text').attr('class','cnt').attr('x',x).attr('y',y).attr('text-anchor','middle').attr('dy','0.35em').text(c.n);}
+  }
+  return pt;
+}
+function miniRose(g,list,R,label){
+  const rc=roseCounts(list),tips=[];
+  roseCells(g,rc,0,0,R,{minOp:.55,sw:.5,titles:false,labels:false});
+  rc.cells.forEach((c,k)=>{if(c.n)tips.push(`${ASPL[k%8]} ${['below','near','above'][Math.floor(k/8)]} treeline: ${cellText(c)}`);});
+  g.append('text').attr('y',-R-3).attr('text-anchor','middle').style('font-size','9px').style('fill',css('--mute')).text('N');
+  g.append('title').text(label+(tips.length?'\n'+tips.join('\n'):'')+(rc.excl?`\n${rc.excl} without aspect or elevation`:''));
+}
+function drawRose(list){
+  const el=document.getElementById('rose');el.replaceChildren();
+  const N=400,c=N/2,R=150;
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${N} ${N+24}`).attr('role','img');
+  const rc=roseCounts(list);
+  const pt=roseCells(svg,rc,c,c,R,{minOp:.5,sw:1,titles:true,labels:true});
+  for(let i=0;i<8;i++){const [x,y]=pt(R,i*45-22.5);svg.append('line').attr('class','spoke').attr('x1',c).attr('y1',c).attr('x2',x).attr('y2',y);}
+  for(const [lab,deg] of [['N',0],['E',90],['S',180],['W',270]]){const [x,y]=pt(R+20,deg);svg.append('text').attr('class','dir').attr('x',x).attr('y',y).attr('text-anchor','middle').attr('dy','0.35em').text(lab);}
+  svg.append('text').attr('x',c).attr('y',N+14).attr('text-anchor','middle').style('fill',css('--mute')).text('Outer: below  ·  Middle: near  ·  Centre: above treeline');
+  const shown=list.length-rc.excl;
+  document.getElementById('rosenote').textContent=`${shown} avalanche${shown===1?'':'s'} on the rose`+(rc.excl?` (${rc.excl} excluded: no aspect or elevation)`:'')+'.';
+  // legend: only the types present
+  const lg=document.getElementById('roseleg');lg.replaceChildren();
+  for(const [k,lab,v] of TYPES){if(!list.some(a=>tkey(a)===k))continue;const sp=document.createElement('span'),sw=document.createElement('i');sw.className='sw';sw.style.background=`var(${v})`;sp.append(sw,lab);lg.append(sp);}
+}
+function drawAvTable(list){
+  const multiYear=new Set(list.map(a=>seasonOf(a.date))).size>1||(list.length&&seasonOf(list[0].date)!==curSeason());
+  const tb=document.querySelector('#avtable tbody');tb.replaceChildren();
+  const fmtLen=(v,unit)=>{const f=feet(v);if(f==null)return '–';if(U==='us')return unit==='cm'?(f<2?Math.round(f*12)+' in':(+f.toFixed(1))+' ft'):Math.round(f).toLocaleString()+' ft';return unit==='cm'?Math.round(f*30.48)+' cm':Math.round(f*0.3048).toLocaleString()+' m';};
+  if(!list.length){const tr=tb.insertRow();const td=tr.insertCell();td.colSpan=8;td.textContent='No avalanches reported in this period.';return;}
+  for(const a of list){
+    const tr=tb.insertRow();
+    tr.insertCell().textContent=(multiYear?fDayY:fDay)(parse(a.date));
+    const loc=tr.insertCell();if(a.url&&/^https:\/\//.test(a.url)){const ln=document.createElement('a');ln.href=a.url;ln.target='_blank';ln.rel='noopener';ln.textContent=a.title;loc.append(ln);}else loc.append(a.title||'–');
+    if(a.area){const p=document.createElement('p');p.className='sub';p.textContent=a.area+(a.number>1?' · '+a.number+' avalanches':'')+(a.incident?' · incident':'');loc.append(p);}
+    tr.insertCell().textContent=a.aspect||'–';
+    const ef=feet(a.elevation),bl={0:'Below treeline',1:'Near treeline',2:'Above treeline'}[a.band];tr.insertCell().textContent=ef!=null?(U==='us'?Math.round(ef).toLocaleString()+' ft':Math.round(ef*0.3048).toLocaleString()+' m')+(bl?' · '+bl.split(' ')[0].toLowerCase():''):(bl||'–');
+    const tg=tr.insertCell();tg.textContent=a.trigger||'–';const cas=[a.caught&&a.caught+' caught',a.buried&&a.buried+' buried',a.killed&&a.killed+' killed'].filter(Boolean).join(', ');if(cas){const p=document.createElement('p');p.className='sub';p.textContent=cas;tg.append(p);}
+    const tp=tr.insertCell();const mk=document.createElement('i');mk.className='sw';mk.style.cssText='margin-right:6px;vertical-align:-1px;background:var('+TYPES.find(t=>t[0]===tkey(a))[2]+')';mk.title=tlab(tkey(a));tp.append(mk,a.type||'–');if(a.problem||a.weak_layer){const p=document.createElement('p');p.className='sub';p.textContent=[a.problem,a.weak_layer].filter(Boolean).join(' · ');tp.append(p);}
+    tr.insertCell().textContent=a.size||'–';
+    tr.insertCell().textContent=(a.depth||a.width)?[a.depth?fmtLen(a.depth,'cm'):'–',a.width?fmtLen(a.width,'m'):'–'].join(' / '):'–';
+  }
+}
+function avSelected(){
+  const last=rows.length?rows[rows.length-1].date:null,cur=curSeason();
+  if(!selSeasons)selSeasons=new Set([cur]);
+  return allAv().filter(a=>selSeasons.has(seasonOf(a.date))&&(!avDays||!last||(parse(last)-parse(a.date))/864e5<avDays)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
+}
+function drawSeasonChips(){
+  const cur=curSeason(),all=allAv(),cnt=d3.rollup(all,v=>v.length,a=>seasonOf(a.date));
+  const yrs=[...new Set([cur,...cnt.keys()])].sort((a,b)=>b-a);
+  const box=document.getElementById('avseasons');
+  const lab=document.createElement('span');lab.className='lab';lab.textContent='Seasons:';
+  const chips=yrs.map(y=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',selSeasons.has(y));b.title=`${cnt.get(y)||0} avalanche${cnt.get(y)===1?'':'s'} reported in ${seasonLab(y)}`;b.append(seasonLab(y));const sm=document.createElement('small');sm.textContent=cnt.get(y)||0;b.append(sm);
+    b.addEventListener('click',()=>{if(avDays){avDays=0;selSeasons=new Set();}selSeasons.has(y)?selSeasons.delete(y):selSeasons.add(y);avChanged();});return b;});
+  const clr=document.createElement('button');clr.type='button';clr.className='clr';clr.textContent='Clear';clr.addEventListener('click',()=>{avDays=0;selSeasons=new Set();avChanged();});
+  box.replaceChildren(lab,...chips,clr);
+  const isCur=!avDays&&selSeasons.size===1&&selSeasons.has(cur),isAll=!avDays&&yrs.every(y=>selSeasons.has(y));
+  document.querySelectorAll('#avperiod button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==='cur'?isCur:b.dataset.p==='all'?isAll:String(avDays)===b.dataset.p));
+}
+function avChanged(){avFitted=false;drawAv();try{drawMap();}catch(e){console.error(e);}}
+function drawAv(){
+  const list=avSelected();
+  drawSeasonChips();drawRose(list);drawAvTable(list);
+}
+document.querySelectorAll('#avperiod button').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.p,cur=curSeason();
+  if(p==='all'){avDays=0;selSeasons=new Set([cur,...allAv().map(a=>seasonOf(a.date))]);}else{selSeasons=new Set([cur]);avDays=p==='cur'?0:+p;}avChanged();}));
+const DG={G:['No rating / normal caution','#c0c0c0'],L:['Low','#50b848'],M:['Moderate','#fff200'],C:['Considerable','#f7941e'],H:['High','#ed1c24'],X:['Extreme','#000000']};
+let danger={};
+const PROB={persistentSlab:'Persistent slab',deepPersistentSlab:'Deep persistent slab',windSlab:'Wind slab',stormSlab:'Storm slab',
+  wetSlab:'Wet slab',wetLoose:'Wet loose',dryLoose:'Dry loose',cornice:'Cornice',glide:'Glide'};
+function drawDangerNow(){
+  const el=document.getElementById('dg-now'),last=rows.length?rows[rows.length-1].date:'';
+  const ahead=Object.values(danger).filter(d=>d.date>last).sort((a,b)=>a.date<b.date?-1:1);
+  const d=ahead[0]||Object.values(danger).sort((a,b)=>a.date<b.date?1:-1)[0];
+  el.replaceChildren();if(!d){el.hidden=true;return;}el.hidden=false;
+  const mk=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
+  const dt=new Date(d.date+'T12:00:00');
+  el.append(mk('b',null,'Latest CAIC forecast, '+dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+':'));
+  const bands=mk('div','bands');
+  [['above','Above treeline'],['near','Near treeline'],['below','Below treeline']].forEach(([k,lab])=>{
+    const g=DG[d[k]]||DG.G,b=mk('span','band'),sq=mk('i','sq');sq.style.background=g[1];b.append(sq,mk('span',null,lab+': '+g[0]));bands.append(b);});
+  el.append(bands);
+  if(d.problems&&d.problems.length)el.append(mk('span','pr','Problems: '+d.problems.map(p=>PROB[p]||p.replace(/([A-Z])/g,' $1').toLowerCase()).join(', ')));
+}
+function drawDanger(){
+  drawDangerNow();
+  const f=frame('f-danger',150,'Daily avalanche danger above, near and below treeline from the CAIC forecast',46,8),x=xs(f);
+  const bands=[['above','Above'],['near','Near'],['below','Below']],rh=f.ih/3,gap=Math.min(2,x.step()*.15);
+  bands.forEach(([k,lab],i)=>f.g.append('text').attr('x',-6).attr('y',i*rh+rh/2).attr('dy','0.35em').attr('text-anchor','end').style('font-size','12px').style('fill',css('--mute')).text(lab));
+  const days=rows.filter(r=>danger[r.date]);
+  const line=css('--line');
+  bands.forEach(([k],i)=>f.g.append('g').selectAll('rect').data(days).join('rect')
+    .attr('x',r=>x(r.date)-x.step()*x.paddingInner()/2+gap/2).attr('width',Math.max(1,x.step()-gap))
+    .attr('y',i*rh+gap/2).attr('height',rh-gap).attr('rx',x.step()>8?1.5:0)
+    .attr('fill',r=>(DG[danger[r.date][k]]||DG.G)[1]).attr('stroke',r=>danger[r.date][k]==='X'?line:'none'));
+  xaxis(f,x);
+  hover(f,x,r=>{const d=danger[r.date];if(!d)return ['No CAIC forecast on record this day'];return bands.map(([k,lab])=>`${lab} treeline: ${DG[d[k]][0]}`);});
+}
+// Faceting index. The snow surface is taken at the day's lowest snow surface temperature at the Senator Beck
+// station (from longwave radiation), or its lowest dew point when there's no surface reading, or the SNOTEL air low as a last
+// resort; never above 0 °C. The ground is at 0 °C. The temperature gradient through the snowpack is compared with a
+// critical gradient that depends on the mean snowpack temperature Tm (halfway between ground and surface):
+// 1 °C per 10 cm at 0 °C, 2 at -5 °C, 3 at -10 °C, i.e. crit = 1 - Tm/5. Index = gradient / critical; 1 is the threshold.
+function facIndex(r){
+  const src=r.tsfc!=null?['measured surface',r.tsfc]:r.tdmin!=null?['dew point',r.tdmin]:(r.tmin??r.tavg)!=null?['air',r.tmin??r.tavg]:null;
+  if(r.dep==null||r.dep<=0||!src)return null;
+  const Ts=Math.min(0,src[1]),Tm=Ts/2;
+  r.tsrc=src[0];r.tsl=src[1];r.tgd=-Ts/r.dep*10;r.tcr=1-Tm/5;r.tsn=Tm;return r.tgd/r.tcr;
+}
+const FAC=[[1,'--green','rounding more likely'],[1.5,'--fac1','slow faceting'],[2,'--orange','faceting'],[Infinity,'--red','rapid faceting']];
+const facCol=fi=>fi==null?null:css(FAC.find(b=>fi<b[0])[1]);
+const facName=fi=>FAC.find(b=>fi<b[0])[2];
+let avMap=null,avLayer=null,avFitted=false;
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function drawMap(){
+  if(!window.L)return;
+  const el=document.getElementById('avmap');
+  if(!avMap){
+    const usgs=n=>`https://basemap.nationalmap.gov/arcgis/rest/services/${n}/MapServer/tile/{z}/{y}/{x}`,att='<a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS The National Map</a>';
+    const topo=L.tileLayer(usgs('USGSTopo'),{maxZoom:16,attribution:att}),img=L.tileLayer(usgs('USGSImageryTopo'),{maxZoom:16,attribution:att});
+    avMap=L.map(el,{scrollWheelZoom:false,layers:[topo]}).setView([37.89,-107.70],12);
+    L.control.layers({'Topo':topo,'Aerial imagery':img},{},{collapsed:true}).addTo(avMap);
+    L.control.scale({imperial:true,metric:true}).addTo(avMap);
+    avMap.on('focus',()=>avMap.scrollWheelZoom.enable());avMap.on('blur',()=>avMap.scrollWheelZoom.disable());
+    avLayer=L.layerGroup().addTo(avMap);
+  }
+  avLayer.clearLayers();
+  const last=rows.length?rows[rows.length-1].date:null;
+  const sel=avSelected(),cur=curSeason(),located=sel.filter(a=>a.lat!=null&&a.lng!=null&&Math.abs(a.lat)>1);
+  // older first so recent dots sit on top
+  for(const a of located.slice().sort((p,q)=>p.date<q.date?-1:1)){
+    const k=tkey(a),recent=last&&(parse(last)-parse(a.date))/864e5<7,old=seasonOf(a.date)!==cur,ef=feet(a.elevation);
+    const elev=ef==null?'–':U==='us'?Math.round(ef).toLocaleString()+' ft':Math.round(ef*0.3048).toLocaleString()+' m';
+    const m=L.circleMarker([a.lat,a.lng],{radius:recent?10:old?6:7,color:'#fff',weight:old?1.5:2,fillColor:tcol(k),fillOpacity:.95});
+    const bl={0:'below treeline',1:'near treeline',2:'above treeline'}[a.band];
+    m.bindPopup(`<p><b>${esc(a.title)}</b></p><p>${fLong(parse(a.date))}${a.area?' · '+esc(a.area):''}</p><p>${esc(a.type||tlab(k))}${a.size?' · '+esc(a.size):''} · ${esc(a.trigger||'trigger not given')}</p>${a.problem?`<p>Problem: ${esc(a.problem)}</p>`:''}<p>${esc(a.aspect||'aspect not given')} · ${ef!=null?elev+(bl?', '+bl:''):(bl||'elevation not given')}</p>${a.url&&/^https:\/\//.test(a.url)?`<p><a href="${esc(a.url)}" target="_blank" rel="noopener">Full CAIC report</a></p>`:''}`);
+    m.bindTooltip(fDayY(parse(a.date))+' · '+(a.type||tlab(k)));
+    avLayer.addLayer(m);
+  }
+  avMap.invalidateSize();
+  if(!avFitted&&located.length&&el.clientWidth>0){avMap.fitBounds(L.latLngBounds(located.map(a=>[a.lat,a.lng])),{padding:[40,40],maxZoom:15});avFitted=true;}
+  const used=TYPES.filter(t=>located.some(a=>tkey(a)===t[0]));
+  document.getElementById('avmap-leg').replaceChildren(...used.map(t=>{const s=document.createElement('span');const i=document.createElement('i');i.className='sw';i.style.cssText='border-radius:50%;background:var('+t[2]+')';const tx=document.createElement('span');tx.textContent=t[1];s.append(i,tx);return s;}));
+  const miss=sel.length-located.length,what=avDays?`in the last ${avDays} days`:selSeasons.size===1?'in '+seasonLab([...selSeasons][0]):selSeasons.size?`in the ${selSeasons.size} seasons picked`:'';
+  let n=document.getElementById('avmap-miss');if(!n){n=document.createElement('p');n.id='avmap-miss';n.className='note';document.getElementById('avmap-note').after(n);}
+  n.textContent=!sel.length?(selSeasons.size?'No avalanches reported in this period.':'No seasons picked: choose one or more above the rose.'):miss?`${located.length} of ${sel.length} avalanches ${what} are on the map; ${miss===1?'1 report has':miss+' reports have'} no map location`+(miss<=6?': '+sel.filter(a=>!located.includes(a)).map(a=>a.title.replace(/^Avalanche:\s*/,'')+' ('+fDayY(parse(a.date))+')').join(', '):'')+'.':`All ${sel.length} avalanches ${what} are on the map.`;
+}
+function applyUnits(redraw){
+  rows=raw.map(r=>({...r,dep:cv.snow(r.dep),ch:cv.snow(r.ch),ns:cv.snow(r.ns),swe:cv.water(r.swe),pr:cv.water(r.pr),prRaw:cv.water(r.prRaw),sc:cv.water(r.sc),sg:cv.water(r.sg),
+    tavg:cv.temp(r.tavg),tmin:cv.temp(r.tmin),tmax:cv.temp(r.tmax),w:cv.wind(r.w),g:cv.wind(r.g),fl:cv.elev(r.fl),w_put:cv.wind(r.w_put),g_put:cv.wind(r.g_put),w_egl:cv.wind(r.w_egl),g_egl:cv.wind(r.g_egl),w_kdl:cv.wind(r.w_kdl),g_kdl:cv.wind(r.g_kdl),
+    gdep:cv.snow(r.gdep),gch:cv.snow(r.gch),gns:cv.snow(r.gns),gswe:cv.water(r.gswe),gpr:cv.water(r.gpr),gprRaw:cv.water(r.gprRaw),gsc:cv.water(r.gsc),gsg:cv.water(r.gsg)}));
+  const last=k=>[...rows].reverse().find(r=>r[k]!=null);
+  const lD=last('dep'),lW=last('w');
+  kpi('k-dep',lD&&Math.round(lD.dep),u('snow'),lD&&fDay(parse(lD.date)));
+  kpi('k-new',Math.round(d3.sum(rows,r=>r.ns||0)),u('snow'));
+  kpi('k-wind',lW&&Math.round(lW.w),u('wind'),lW&&((lW.g==null?'':'gust '+Math.round(lW.g)+' · ')+fDay(parse(lW.date))));
+  document.querySelectorAll('.u').forEach(el=>{el.textContent=el.dataset.k?u(el.dataset.k):(U==='us'?el.dataset.us:el.dataset.m);});
+  document.querySelectorAll('#units button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.units===U));
+  if(redraw)drawAll();
+}
+document.querySelectorAll('#wstn button').forEach(b=>b.addEventListener('click',()=>{WS=b.dataset.s;document.querySelectorAll('#wstn button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(raw.length)drawWind();}));
+document.querySelectorAll('#units button').forEach(b=>b.addEventListener('click',()=>{if(U===b.dataset.units)return;U=b.dataset.units;try{localStorage.setItem('redmtn-units',U);}catch(e){}if(raw.length)applyUnits(true);}));
+const drawAll=()=>{if(rows.length){drawSnow();drawDanger();drawTemp();drawWind();}drawAv();try{drawMap();}catch(e){console.error(e);}};
+const kpi=(id,val,unit,tail)=>document.getElementById(id).replaceChildren(val==null?'–':val+' ',Object.assign(document.createElement('small'),{textContent:val==null?'':unit+(tail?' · '+tail:'')}));
+const histP=fetch('avalanches_history.json').then(r=>r.ok?r.json():null).then(h=>{hist=(h&&h.avalanches)||[];}).catch(()=>{hist=[];});
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(async d=>{await histP;
+  rows=d.rows.map(r=>({date:r.date,dep:r.rm_depth_cm,swe:r.rm_swe_mm,pr:r.rm_prcp_mm,tavg:r.rm_tavg_c,tmax:r.rm_tmax_c,tmin:r.rm_tmin_c,den:r.rm_density_pct,w:r.put_wind_kmh,g:r.put_gust_kmh,dir:r.put_wdir_deg,hrs:r.put_hours,w_put:r.put_wind_kmh,g_put:r.put_gust_kmh,dir_put:r.put_wdir_deg,hrs_put:r.put_hours,w_egl:r.egl_wind_kmh,g_egl:r.egl_gust_kmh,dir_egl:r.egl_wdir_deg,hrs_egl:r.egl_hours,w_kdl:r.kdl_wind_kmh,g_kdl:r.kdl_gust_kmh,dir_kdl:r.kdl_wdir_deg,hrs_kdl:r.kdl_hours,tsfc:r.sfc_min_c,tdmin:r.td_min_c,gdep:r.sb_depth_cm,gswe:r.sb_swe_mm,gpr:null})).sort((a,b)=>a.date<b.date?-1:1);
+  danger=Object.fromEntries((d.danger||[]).map(x=>[x.date,x]));
+  avs=(d.avalanches||[]).slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
+  rows.forEach((r,i)=>{const p=i>0?rows[i-1].dep:null,ps=i>0?rows[i-1].swe:null;r.ch=(r.dep!=null&&p!=null)?r.dep-p:null;r.ns=r.ch==null?null:Math.max(0,r.ch);r.sc=(r.swe!=null&&ps!=null)?Math.round((r.swe-ps)*10)/10:null;r.prRaw=r.pr;r.sgRaw=r.sc==null?null:Math.max(0,r.sc);r.real=r.ns>0||(r.prRaw!=null&&r.prRaw>=5);r.prNoise=r.pr!=null&&r.pr>0&&!r.real;if(r.prNoise)r.pr=0;r.sgNoise=r.sgRaw>0&&!r.real;r.sg=r.sgRaw==null?null:(r.sgNoise?0:r.sgRaw);r.fl=r.tavg==null?null:GB_ELEV+r.tavg*200;r.tg=(r.tavg==null||r.dep==null||r.dep<=0)?null:Math.max(0,-r.tavg)/r.dep*10;r.fi=facIndex(r);
+    // Senator Beck: same rules as Red Mountain Pass
+    const gp=i>0?rows[i-1].gdep:null,gps=i>0?rows[i-1].gswe:null;r.gch=(r.gdep!=null&&gp!=null)?r.gdep-gp:null;r.gns=r.gch==null?null:Math.max(0,r.gch);r.gsc=(r.gswe!=null&&gps!=null)?Math.round((r.gswe-gps)*10)/10:null;r.gprRaw=r.gpr;const greal=r.gns>0||(r.gpr!=null&&r.gpr>=5);r.gprNoise=r.gpr!=null&&r.gpr>0&&!greal;if(r.gprNoise)r.gpr=0;r.gsg=r.gsc==null?null:(r.gsc>0&&greal?r.gsc:0);});
+  raw=rows;
+  applyUnits(false);
+  if(d.updated)document.getElementById('asof').textContent='Last updated '+new Date(d.updated).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})+'.';
+  drawAll();
+  let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(drawAll,80);}).observe(document.querySelector('main'));
+}).catch(e=>{for(const id of ['f-snow','f-danger','f-temp','f-wind']){const el=document.getElementById(id);el.replaceChildren();const p=document.createElement('p');p.className='err';p.textContent='Couldn’t load the data. Try reloading the page.';el.append(p);}});
+}
+</script>
+</body>
+</html>
